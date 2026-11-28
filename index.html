@@ -298,6 +298,9 @@
     margin: 0 2px;
     flex-shrink: 0;
   }
+  .cols-3 .cmp-row { gap: 5px; font-size: 0.92em; }
+  .cols-3 .cmp-box { width: 24px; height: 22px; }
+  .field input:disabled { background: #e2e8f0; color: #64748b; cursor: not-allowed; }
 
   /* MCQ Options */
   .mcq-opts {
@@ -538,7 +541,7 @@
       </div>
       <div class="check-inline" style="margin-top:10px">
         <label class="check-item"><input type="checkbox" id="tableShuffle" checked> Shuffle table order</label>
-        <label class="check-item"><input type="checkbox" id="tableFullRange"> Generate full exact range (ignores Total Questions in Solve mode)</label>
+        <label class="check-item"><input type="checkbox" id="tableFullRange"> Generate full exact range (ignores Total Questions)</label>
         <label class="check-item"><input type="checkbox" id="tableMissingFactor"> Include missing factor (e.g., 7 × ___ = 56)</label>
       </div>
     </div>
@@ -681,11 +684,27 @@ function stackFrac(topHTML, botHTML) {
   return `<span class="stackfrac"><span class="top">${topHTML}</span><span class="bottom">${botHTML}</span></span>`;
 }
 
+function nextPrime(n) {
+  let x = Math.max(2, Math.floor(n) + 1);
+  while (!isPrime(x)) x++;
+  return x;
+}
+
+function derange(arr) {
+  if (arr.length <= 1) return [...arr];
+  for (let tries = 0; tries < 60; tries++) {
+    const cand = shuffle(arr);
+    if (cand.every((item, idx) => item.origIdx !== idx)) return cand;
+  }
+  // Guaranteed fixed-point-free cyclic shift fallback
+  return arr.slice(1).concat(arr[0]);
+}
+
 function fracHTML(n, d, allowMixed = false) {
   const [sn, sd] = simpFrac(n, d);
   if (sn === 0) return `0`;
-  if (sd === 1) return `${sn}`;
   const neg = sn < 0 ? '−' : '';
+  if (sd === 1) return `${neg}${Math.abs(sn)}`;
   const absN = Math.abs(sn);
   if (allowMixed && absN > sd) {
     const whole = Math.floor(absN / sd);
@@ -1341,7 +1360,7 @@ function buildAtom(topicId, min, max, grade) {
     case 'addition': {
       const a = rand(min, hi), b = rand(min, hi);
       const ans = a + b;
-      const missing = document.getElementById('optMissingTerm')?.checked && Math.random() < 0.35;
+      const missing = document.getElementById('optMissingTerm')?.checked && Math.random() < 0.5;
       const promptHTML = missing ? `${a} + <span class="blank-line"></span> = ${ans}` : `${a} + ${b} =`;
       const target = missing ? b : ans;
       return {
@@ -1366,7 +1385,7 @@ function buildAtom(topicId, min, max, grade) {
       let a = rand(min, hi), b = rand(min, hi);
       if (document.getElementById('optNonNegative')?.checked && b > a) [a, b] = [b, a];
       const ans = a - b;
-      const missing = document.getElementById('optMissingTerm')?.checked && Math.random() < 0.35;
+      const missing = document.getElementById('optMissingTerm')?.checked && Math.random() < 0.5;
       const promptHTML = missing ? `${a} − <span class="blank-line"></span> = ${ans}` : `${a} − ${b} =`;
       const target = missing ? b : ans;
       return {
@@ -1387,11 +1406,12 @@ function buildAtom(topicId, min, max, grade) {
     }
 
     case 'multiplication': {
-      const lim = Math.min(25, Math.max(12, Math.floor(hi / 2)));
-      const a = rand(Math.max(1, Math.min(min, 10)), lim);
-      const b = rand(2, 15);
+      const mulMaxA = Math.min(30, Math.max(2, hi));
+      const mulMinA = Math.min(mulMaxA, Math.max(1, min));
+      const a = rand(mulMinA, mulMaxA);
+      const b = rand(2, Math.min(15, Math.max(2, hi)));
       const ans = a * b;
-      const missing = document.getElementById('optMissingTerm')?.checked && Math.random() < 0.3;
+      const missing = document.getElementById('optMissingTerm')?.checked && Math.random() < 0.5;
       const promptHTML = missing ? `${a} × <span class="blank-line"></span> = ${ans}` : `${a} × ${b} =`;
       const target = missing ? b : ans;
       return {
@@ -1413,14 +1433,19 @@ function buildAtom(topicId, min, max, grade) {
 
     case 'division': {
       const exact = document.getElementById('optExactDiv')?.checked ?? true;
-      const b = rand(2, Math.min(15, Math.max(6, Math.floor(hi / 3))));
-      const q = rand(2, Math.min(20, Math.max(8, Math.floor(hi / 2))));
+      const maxB = Math.min(15, Math.max(2, Math.floor(Math.sqrt(hi)) + 2));
+      const b = rand(2, maxB);
+      const maxQ = Math.min(25, Math.max(2, Math.floor(hi / b)));
+      const q = rand(Math.min(maxQ, Math.max(1, Math.floor(min / b) || 1)), maxQ);
       if (exact) {
         const dividend = b * q;
+        const missing = document.getElementById('optMissingTerm')?.checked && Math.random() < 0.5;
+        const promptHTML = missing ? `${dividend} ÷ <span class="blank-line"></span> = ${q}` : `${dividend} ÷ ${b} =`;
+        const target = missing ? b : q;
         return {
-          promptHTML: `${dividend} ÷ ${b} =`,
-          answer: opt(q, `<b>${q}</b>`),
-          distractors: [opt(q + 1), opt(Math.max(1, q - 1)), opt(q + 2)],
+          promptHTML,
+          answer: opt(target, `<b>${target}</b>`),
+          distractors: [opt(target + 1), opt(Math.max(1, target - 1)), opt(target + 2)],
           falseClaimHTML: `${dividend} ÷ ${b} = <b>${q + 2}</b>`,
           falseReason: `False (${dividend} ÷ ${b} = ${q})`,
           cmpLeftHTML: `${dividend} ÷ ${b}`,
@@ -1674,8 +1699,8 @@ function buildAtom(topicId, min, max, grade) {
         cmpLeftHTML: `Remainder of ${n} ÷ 2`,
         cmpRightHTML: `0`,
         cmpSign: n % 2 === 0 ? '=' : '>',
-        matchLeftHTML: `${n} is ___`,
-        matchRightHTML: `<b>${ans}</b>`,
+        matchLeftHTML: `Next ${n % 2 === 0 ? 'even' : 'odd'} after ${n}`,
+        matchRightHTML: `<b>${n + 2}</b>`,
         errorStepHTML: `Sum of two odd numbers is always even.`,
         isStepCorrect: true,
         errorFix: 'Correct'
@@ -1894,8 +1919,8 @@ function buildAtom(topicId, min, max, grade) {
           cmpLeftHTML: `Factors of ${n}`,
           cmpRightHTML: `2`,
           cmpSign: isP ? '=' : '>',
-          matchLeftHTML: `${n} is ___`,
-          matchRightHTML: `<b>${ans}</b>`,
+          matchLeftHTML: `Next prime after ${n}`,
+          matchRightHTML: `<b>${nextPrime(n)}</b>`,
           errorStepHTML: `1 is a prime number.`,
           isStepCorrect: false,
           errorFix: '1 is neither prime nor composite'
@@ -1919,8 +1944,8 @@ function buildAtom(topicId, min, max, grade) {
         cmpLeftHTML: `Remainder (${num} ÷ ${div})`,
         cmpRightHTML: `0`,
         cmpSign: isDiv ? '=' : '>',
-        matchLeftHTML: `${mult} divisible by ${div}?`,
-        matchRightHTML: `<b>Yes</b>`,
+        matchLeftHTML: `${mult} ÷ ${div} (exact)`,
+        matchRightHTML: `<b>${mult / div}</b>`,
         errorStepHTML: `Sum of digits of 126 is 9, so 126 is divisible by 9.`,
         isStepCorrect: true,
         errorFix: 'Correct'
@@ -1970,8 +1995,8 @@ function buildAtom(topicId, min, max, grade) {
       const noNeg = document.getElementById('fracNoNeg')?.checked ?? true;
 
       let d1 = rand(2, maxDen), d2 = rand(2, maxDen);
-      let n1 = allowImp ? rand(1, d1 * 2 - 1) : rand(1, d1 - 1);
-      let n2 = allowImp ? rand(1, d2 * 2 - 1) : rand(1, d2 - 1);
+      let n1 = allowImp ? (Math.random() < 0.65 ? rand(d1 + 1, d1 * 2 + 1) : rand(1, d1 - 1)) : rand(1, d1 - 1);
+      let n2 = allowImp ? (Math.random() < 0.65 ? rand(d2 + 1, d2 * 2 + 1) : rand(1, d2 - 1)) : rand(1, d2 - 1);
       if (n1 === d1) n1 = d1 + 1;
       if (n2 === d2) n2 = d2 + 1;
 
@@ -2099,8 +2124,27 @@ function buildAtom(topicId, min, max, grade) {
 
     /* ---------- DECIMALS, PERCENTAGES & INTEREST ---------- */
     case 'dec_ops': {
-      const op = pick(['+', '−', '×']);
-      if (op === '×') {
+      const op = pick(['+', '−', '×', '÷']);
+      if (op === '÷') {
+        const div = rand(2, 9), q10 = rand(11, 45);
+        const dividend = ((div * q10) / 10).toFixed(1);
+        const ans = (q10 / 10).toFixed(1);
+        return {
+          promptHTML: `${dividend} ÷ ${div} =`,
+          answer: opt(ans, `<b>${ans}</b>`),
+          distractors: [opt((q10 / 100).toFixed(2)), opt((q10).toFixed(0)), opt(((q10 + 10) / 10).toFixed(1))],
+          falseClaimHTML: `${dividend} ÷ ${div} = <b>${(q10 / 100).toFixed(2)}</b>`,
+          falseReason: `False (Correct: ${ans})`,
+          cmpLeftHTML: `${dividend} ÷ ${div}`,
+          cmpRightHTML: `${ans}`,
+          cmpSign: '=',
+          matchLeftHTML: `${dividend} ÷ ${div}`,
+          matchRightHTML: `<b>${ans}</b>`,
+          errorStepHTML: `${dividend} ÷ ${div} = ${ans}`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      } else if (op === '×') {
         const a10 = rand(12, 48), b10 = rand(2, 9);
         const a = (a10 / 10).toFixed(1), ans = ((a10 * b10) / 10).toFixed(1);
         return {
@@ -2594,7 +2638,10 @@ function buildAtom(topicId, min, max, grade) {
         { q: 'tan 45°', aKey: '1',    aH: '1',             d: [opt('0', '0'), opt('1/2', stackFrac(1, 2)), opt('rt3', sqrtHTML(3))] },
         { q: 'sin 90°', aKey: '1',    aH: '1',             d: [opt('0', '0'), opt('1/2', stackFrac(1, 2)), opt('rt3/2', stackFrac(sqrtHTML(3), 2))] },
         { q: 'cos 30°', aKey: 'rt3/2',aH: stackFrac(sqrtHTML(3), 2), d: [opt('1/2', stackFrac(1, 2)), opt('1', '1'), opt('1/rt3', stackFrac(1, sqrtHTML(3)))] },
-        { q: 'sin 45°', aKey: '1/rt2',aH: stackFrac(1, sqrtHTML(2)), d: [opt('1/2', stackFrac(1, 2)), opt('1', '1'), opt('rt3/2', stackFrac(sqrtHTML(3), 2))] }
+        { q: 'sin 45°', aKey: '1/rt2',aH: stackFrac(1, sqrtHTML(2)), d: [opt('1/2', stackFrac(1, 2)), opt('1', '1'), opt('rt3/2', stackFrac(sqrtHTML(3), 2))] },
+        { q: 'tan 30°', aKey: '1/rt3',aH: stackFrac(1, sqrtHTML(3)), d: [opt('rt3', sqrtHTML(3)), opt('1', '1'), opt('1/2', stackFrac(1, 2))] },
+        { q: 'tan 60°', aKey: 'rt3',  aH: sqrtHTML(3),               d: [opt('1/rt3', stackFrac(1, sqrtHTML(3))), opt('1', '1'), opt('rt3/2', stackFrac(sqrtHTML(3), 2))] },
+        { q: 'sin 0°',  aKey: '0',    aH: '0',                       d: [opt('1', '1'), opt('1/2', stackFrac(1, 2)), opt('rt3/2', stackFrac(sqrtHTML(3), 2))] }
       ];
       const item = pick(bank);
       return {
@@ -2617,23 +2664,25 @@ function buildAtom(topicId, min, max, grade) {
 
     /* ---------- STATISTICS & PROBABILITY ---------- */
     case 'stats_mmm': {
-      const m = rand(4, 15);
-      const nums = shuffle([m - 3, m, m, m + 1, m + 2]);
+      const m = rand(5, 18), loOff = rand(2, 4), hiOff = rand(2, 6);
+      const low = m - loOff, high = m + hiOff;
+      const nums = shuffle([low, m, m, m + 1, high]);
       const kind = pick(['Median', 'Mode', 'Range']);
-      const ans = kind === 'Range' ? 5 : m;
+      const rangeVal = high - low;
+      const ans = kind === 'Range' ? rangeVal : m;
       return {
         promptHTML: `Find <b>${kind}</b> of: <b>${nums.join(', ')}</b> =`,
         answer: opt(ans, `<b>${ans}</b>`),
-        distractors: [opt(ans + 1), opt(Math.max(1, ans - 2)), opt(m + 2)],
+        distractors: [opt(ans + 1), opt(Math.max(1, ans - 2)), opt(high)],
         trueClaimHTML: `${kind} of (${nums.join(', ')}) is <b>${ans}</b>.`,
         falseClaimHTML: `${kind} of (${nums.join(', ')}) is <b>${ans + 2}</b>.`,
         falseReason: `False (${kind} = ${ans})`,
         cmpLeftHTML: `Range of (${nums.join(', ')})`,
-        cmpRightHTML: `5`,
+        cmpRightHTML: `${rangeVal}`,
         cmpSign: '=',
         matchLeftHTML: `${kind} (${nums.join(', ')})`,
         matchRightHTML: `<b>${ans}</b>`,
-        errorStepHTML: `Range = Highest − Lowest = ${m + 2} − ${m - 3} = 5`,
+        errorStepHTML: `Range = Highest − Lowest = ${high} − ${low} = ${rangeVal}`,
         isStepCorrect: true,
         errorFix: 'Correct'
       };
@@ -2674,7 +2723,7 @@ function buildAtom(topicId, min, max, grade) {
 ============================================================================ */
 function buildTableAtom(a, b, allowMissing) {
   const prod = a * b;
-  const missing = allowMissing && Math.random() < 0.35;
+  const missing = allowMissing && Math.random() < 0.5;
   const promptHTML = missing ? `${a} × <span class="blank-line"></span> = ${prod}` : `${a} × ${b} =`;
   const target = missing ? b : prod;
   return {
@@ -2894,9 +2943,10 @@ function buildCompareQuestion(topicId, min, max, grade, tablePair = null) {
       return make(shadedSVG(num, den, true), rawFracHTML(rn, rd), num / den, rn / rd);
     }
     case 'frac_ops': {
+      const allowImp = document.getElementById('fracImproper')?.checked ?? false;
       const d1 = rand(2, maxDen), d2 = rand(2, maxDen);
-      const n1 = rand(1, d1 - 1);
-      let n2 = rand(1, d2 - 1);
+      const n1 = allowImp ? rand(d1 + 1, d1 * 2 + 1) : rand(1, d1 - 1);
+      let n2 = allowImp ? rand(d2 + 1, d2 * 2 + 1) : rand(1, d2 - 1);
       if (Math.random() < 0.25) {
         // Generate an equivalent fraction for '=' cases
         const k = rand(2, 3);
@@ -2951,7 +3001,15 @@ function buildCompareQuestion(topicId, min, max, grade, tablePair = null) {
     case 'alg_eq':
     case 'alg_factor':
     case 'alg_simul': {
-      const kind = pick(['subX', 'bracket', 'power']);
+      const tricky = document.getElementById('algTricky')?.checked ?? true;
+      const kind = pick(tricky ? ['subX', 'bracket', 'power', 'nested'] : ['subX', 'bracket', 'power']);
+      if (kind === 'nested') {
+        const a = rand(2, 5), b = rand(2, 5), c = rand(2, 4), d = rand(2, 4);
+        const lv = a * (b + c * d), rv = a * (b + c + d);
+        return Math.random() < 0.5
+          ? make(M(`${a} × (${b} + ${c}(${d}))`), M(`${a} × (${b} + ${c} + ${d})`), lv, rv)
+          : make(M(`${a} × (${b} + ${c} + ${d})`), M(`${a} × (${b} + ${c}(${d}))`), rv, lv);
+      }
       if (kind === 'subX') {
         const x = rand(2, 6), m = rand(2, 5), c = rand(1, 8);
         const lv = m * x + c;
@@ -3066,15 +3124,16 @@ function wrapAtomToFormat(fmt, getAtomFn, forceTruth = null) {
     const pairs = [];
     const usedL = new Set(), usedR = new Set();
     let guard = 0;
-    while (pairs.length < 4 && guard < 45) {
+    const normVal = s => String(s)
+      .replace(/<\/?b>/g, '')
+      .replace(/<span class="top">(.*?)<\/span><span class="bottom">(.*?)<\/span>/g, '($1/$2)')
+      .replace(/<sup>(.*?)<\/sup>/g, '^($1)')
+      .replace(/<svg[\s\S]*?<\/svg>/g, m => m)
+      .trim();
+
+    while (pairs.length < 4 && guard < 80) {
       guard++;
       const atom = getAtomFn();
-      const normVal = s => String(s)
-        .replace(/<\/?b>/g, '')
-        .replace(/<span class="top">(.*?)<\/span><span class="bottom">(.*?)<\/span>/g, '($1/$2)')
-        .replace(/<sup>(.*?)<\/sup>/g, '^($1)')
-        .replace(/<svg[\s\S]*?<\/svg>/g, m => m)
-        .trim();
       const normL = normVal(atom.matchLeftHTML);
       const normR = normVal(atom.matchRightHTML);
       if (!usedL.has(normL) && !usedR.has(normR)) {
@@ -3083,7 +3142,8 @@ function wrapAtomToFormat(fmt, getAtomFn, forceTruth = null) {
         pairs.push({ left: atom.matchLeftHTML, right: atom.matchRightHTML });
       }
     }
-    const rightShuffled = shuffle(pairs.map((p, idx) => ({ html: p.right, origIdx: idx })));
+    // Strict derangement: NO item in Column A ever aligns straight across with its own answer in Column B
+    const rightShuffled = derange(pairs.map((p, idx) => ({ html: p.right, origIdx: idx })));
     const letters = ['a', 'b', 'c', 'd'];
     const keyMap = pairs.map((_, pIdx) => {
       const pos = rightShuffled.findIndex(r => r.origIdx === pIdx);
@@ -3204,12 +3264,17 @@ function initUI() {
     <button type="button" class="pill cat-pill ${c.id === state.cat ? 'active' : ''}" data-cat="${c.id}">${c.label}</button>
   `).join('');
 
+  formatList.querySelectorAll('.fmt-cb').forEach(cb => {
+    cb.addEventListener('change', () => { syncSubPanels(); generateWorksheet(false); });
+  });
+
   catBar.querySelectorAll('.cat-pill').forEach(btn => {
     btn.onclick = () => {
       catBar.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       state.cat = btn.dataset.cat;
       renderTopics();
+      generateWorksheet(false);
     };
   });
 
@@ -3252,7 +3317,7 @@ function renderTopics() {
       const checked = state.cat !== 'mixed' ? true : matchGrade;
       return `
         <label class="check-item">
-          <input type="checkbox" class="topic-cb" value="${t.id}" ${checked ? 'checked' : ''} onchange="syncSubPanels()">
+          <input type="checkbox" class="topic-cb" value="${t.id}" ${checked ? 'checked' : ''} onchange="syncSubPanels(); generateWorksheet(false)">
           <span>${t.name} <small style="color:#64748b">(G${t.grades[0]}${t.grades.length > 1 ? '–' + t.grades[t.grades.length - 1] : ''})</small></span>
         </label>
       `;
@@ -3271,29 +3336,36 @@ function syncSubPanels() {
   document.getElementById('basicOpsPanel').classList.toggle('hidden', !showBasic);
   document.getElementById('fractionPanel').classList.toggle('hidden', !showFrac);
   document.getElementById('algebraPanel').classList.toggle('hidden', !showAlg);
+
+  const qCountInput = document.getElementById('qCount');
+  if (qCountInput) {
+    qCountInput.disabled = isTables && Boolean(document.getElementById('tableFullRange')?.checked);
+  }
 }
 
 function toggleGroup(selector, checked) {
   document.querySelectorAll(selector).forEach(cb => cb.checked = checked);
+  syncSubPanels();
+  generateWorksheet(false);
 }
 
-function generateWorksheet() {
+function generateWorksheet(isExplicitClick = false) {
   const selectedFmts = [...document.querySelectorAll('.fmt-cb:checked')].map(el => el.value);
-  if (!selectedFmts.length) { alert('Please select at least one Question Format.'); return; }
+  if (!selectedFmts.length) {
+    if (isExplicitClick) alert('Please select at least one Question Format.');
+    else sheet.innerHTML = '<p style="color:#64748b;padding:20px;text-align:center">Select at least one <b>Question Format</b> above to generate a worksheet.</p>';
+    return;
+  }
 
-  const count = Math.min(200, Math.max(1, Number(document.getElementById('qCount').value) || 24));
-  const min = Math.max(0, Number(document.getElementById('numMin').value) || 0);
-  const max = Math.max(min + 2, Number(document.getElementById('numMax').value) || 50);
+  let rawMin = Number(document.getElementById('numMin').value);
+  let rawMax = Number(document.getElementById('numMax').value);
+  let min = Number.isFinite(rawMin) ? Math.max(0, Math.floor(rawMin)) : 0;
+  let max = Number.isFinite(rawMax) ? Math.max(0, Math.floor(rawMax)) : 50;
+  if (max < min) [min, max] = [max, min];
+  if (max - min < 2) max = min + 2;
+
   const groupByFormat = document.getElementById('groupByFormat').checked;
-
   let qs = [];
-
-  // Pre-build strictly balanced 50/50 shuffled truth decks for True/False & Spot the Mistake
-  const fmtPlan = Array.from({ length: count }, (_, i) => selectedFmts[i % selectedFmts.length]);
-  const tfDeck  = makeBalancedDeck(fmtPlan.filter(f => f === 'tf').length);
-  const errDeck = makeBalancedDeck(fmtPlan.filter(f => f === 'error').length);
-  let tfPtr = 0, errPtr = 0;
-  const nextForceTruth = fmt => fmt === 'tf' ? tfDeck[tfPtr++] : fmt === 'error' ? errDeck[errPtr++] : null;
 
   if (state.cat === 'tables') {
     let tf = Math.max(1, Number(document.getElementById('tableFrom').value) || 2);
@@ -3313,32 +3385,49 @@ function generateWorksheet() {
     }
     if (doShuffle) pool = shuffle(pool);
 
-    if (fullRange && selectedFmts.length === 1 && selectedFmts[0] === 'solve') {
-      qs = pool.slice(0, 300).map(([a, b]) => wrapAtomToFormat('solve', () => buildTableAtom(a, b, allowMissing)));
-    } else {
-      let ptr = 0;
-      const nextTablePair = () => {
-        const pair = pool[ptr % pool.length];
-        ptr++;
-        return pair;
-      };
-      const nextTableAtom = () => {
-        const [a, b] = nextTablePair();
-        return buildTableAtom(a, b, allowMissing);
-      };
-      for (let i = 0; i < count; i++) {
-        const fmt = fmtPlan[i];
-        const ft = nextForceTruth(fmt);
-        if (fmt === 'compare') {
-          qs.push(buildCompareQuestion('tables', min, max, state.grade, nextTablePair()));
-        } else {
-          qs.push(wrapAtomToFormat(fmt, nextTableAtom, ft));
-        }
+    const effectiveCount = fullRange
+      ? Math.min(300, selectedFmts.length === 1 && selectedFmts[0] === 'match' ? Math.max(1, Math.floor(pool.length / 4)) : pool.length)
+      : Math.min(200, Math.max(1, Number(document.getElementById('qCount').value) || 24));
+
+    const fmtPlan = Array.from({ length: effectiveCount }, (_, i) => selectedFmts[i % selectedFmts.length]);
+    const tfDeck  = makeBalancedDeck(fmtPlan.filter(f => f === 'tf').length);
+    const errDeck = makeBalancedDeck(fmtPlan.filter(f => f === 'error').length);
+    let tfPtr = 0, errPtr = 0;
+    const nextForceTruth = fmt => fmt === 'tf' ? tfDeck[tfPtr++] : fmt === 'error' ? errDeck[errPtr++] : null;
+
+    let ptr = 0;
+    const nextTablePair = () => {
+      const pair = pool[ptr % pool.length];
+      ptr++;
+      return pair;
+    };
+    const nextTableAtom = () => {
+      const [a, b] = nextTablePair();
+      return buildTableAtom(a, b, allowMissing);
+    };
+    for (let i = 0; i < effectiveCount; i++) {
+      const fmt = fmtPlan[i];
+      const ft = nextForceTruth(fmt);
+      if (fmt === 'compare') {
+        qs.push(buildCompareQuestion('tables', min, max, state.grade, nextTablePair()));
+      } else {
+        qs.push(wrapAtomToFormat(fmt, nextTableAtom, ft));
       }
     }
   } else {
     const selectedTopics = [...document.querySelectorAll('.topic-cb:checked')].map(el => el.value);
-    if (!selectedTopics.length) { alert('Please select at least one Math Topic.'); return; }
+    if (!selectedTopics.length) {
+      if (isExplicitClick) alert('Please select at least one Math Topic.');
+      else sheet.innerHTML = '<p style="color:#64748b;padding:20px;text-align:center">Select at least one <b>Math Topic</b> above to generate a worksheet.</p>';
+      return;
+    }
+
+    const count = Math.min(200, Math.max(1, Number(document.getElementById('qCount').value) || 24));
+    const fmtPlan = Array.from({ length: count }, (_, i) => selectedFmts[i % selectedFmts.length]);
+    const tfDeck  = makeBalancedDeck(fmtPlan.filter(f => f === 'tf').length);
+    const errDeck = makeBalancedDeck(fmtPlan.filter(f => f === 'error').length);
+    let tfPtr = 0, errPtr = 0;
+    const nextForceTruth = fmt => fmt === 'tf' ? tfDeck[tfPtr++] : fmt === 'error' ? errDeck[errPtr++] : null;
 
     const seenSig = new Set();
     for (let i = 0; i < count; i++) {
@@ -3346,10 +3435,11 @@ function generateWorksheet() {
       const ft = nextForceTruth(fmt);
       let qObj = null;
       for (let attempt = 0; attempt < 8; attempt++) {
-        const tId = pick(selectedTopics);
         const cand = fmt === 'compare'
-          ? buildCompareQuestion(tId, min, max, state.grade)
-          : wrapAtomToFormat(fmt, () => buildAtom(tId, min, max, state.grade), ft);
+          ? buildCompareQuestion(pick(selectedTopics), min, max, state.grade)
+          : fmt === 'match'
+            ? wrapAtomToFormat('match', () => buildAtom(pick(selectedTopics), min, max, state.grade), ft)
+            : wrapAtomToFormat(fmt, () => buildAtom(pick(selectedTopics), min, max, state.grade), ft);
         const sig = `${fmt}|${cand.promptHTML || cand.statementHTML || cand.stepHTML || (cand.leftHTML + '|' + cand.rightHTML) || ''}`;
         qObj = cand;
         if (!seenSig.has(sig) || fmt === 'match') {
@@ -3479,6 +3569,7 @@ function renderSheet() {
   const fontClass = document.getElementById('fontSize').value;
 
   sheet.className = `worksheet ${fontClass}`;
+  document.body.classList.toggle('hide-print-key', Boolean(document.getElementById('printStudentOnly')?.checked));
 
   // Clean minimal header: Name and Date ONLY
   let bodyHTML = `
@@ -3536,11 +3627,53 @@ function renderSheet() {
   sheet.innerHTML = bodyHTML;
 }
 
-document.getElementById('btnGenerate').onclick = generateWorksheet;
-document.getElementById('btnShuffle').onclick = () => { state.questions = shuffle(state.questions); renderSheet(); };
-document.getElementById('btnPrint').onclick = () => { if (!state.questions.length) generateWorksheet(); window.print(); };
-['layoutCols', 'fontSize', 'printKeyOnNewPage', 'groupByFormat'].forEach(id => {
+document.getElementById('btnGenerate').onclick = () => generateWorksheet(true);
+document.getElementById('btnShuffle').onclick = () => {
+  state.questions = shuffle(state.questions).map(q => {
+    if (q.fmt === 'match' && q.pairs.length >= 2) {
+      const rightShuffled = derange(q.pairs.map((p, idx) => ({ html: p.right, origIdx: idx })));
+      const keyMap = q.pairs.map((_, pIdx) => {
+        const pos = rightShuffled.findIndex(r => r.origIdx === pIdx);
+        return `${pIdx + 1}→<b>${q.letters[pos]}</b>`;
+      }).join(', ');
+      return { ...q, rightShuffled, answerKeyHTML: keyMap };
+    }
+    if (q.fmt === 'mcq' && q.options && q.options.length === 4) {
+      const m = q.answerKeyHTML.match(/^<b>\(([A-D])\)<\/b>\s*([\s\S]*)$/);
+      if (m) {
+        const oldLabel = m[1], ansRest = m[2];
+        const tagged = q.options.map(o => ({ html: o.html, isCorrect: o.label === oldLabel }));
+        const reshuffled = shuffle(tagged);
+        const labels = ['A', 'B', 'C', 'D'];
+        const newIdx = reshuffled.findIndex(o => o.isCorrect);
+        return {
+          ...q,
+          options: reshuffled.map((o, i) => ({ label: labels[i], html: o.html })),
+          answerKeyHTML: `<b>(${labels[newIdx]})</b> ${ansRest}`
+        };
+      }
+    }
+    return q;
+  });
+  renderSheet();
+};
+document.getElementById('btnPrint').onclick = () => { if (!state.questions.length) generateWorksheet(true); window.print(); };
+
+['layoutCols', 'fontSize', 'printKeyOnNewPage', 'groupByFormat', 'printStudentOnly'].forEach(id => {
   document.getElementById(id).addEventListener('change', renderSheet);
+});
+
+[
+  'qCount', 'numMin', 'numMax', 'maxDen',
+  'tableFrom', 'tableTo', 'multFrom', 'multTo', 'tableShuffle', 'tableFullRange', 'tableMissingFactor',
+  'optNonNegative', 'optExactDiv', 'optMissingTerm',
+  'fracAdd', 'fracSub', 'fracMul', 'fracDiv', 'fracImproper', 'fracNoNeg',
+  'algNumOnly', 'algVarOnly', 'algBoth', 'algTricky'
+].forEach(id => {
+  document.getElementById(id)?.addEventListener('change', () => {
+    syncSubPanels();
+    generateWorksheet(false);
+  });
 });
 
 initUI();
