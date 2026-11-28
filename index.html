@@ -1,0 +1,3549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 3–9 Math Practice & Worksheet Printer</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --soft: #f8fafc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    background: linear-gradient(125deg, #0f172a, #1d4ed8 60%, #4f46e5);
+    color: #fff;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.5rem; letter-spacing: -0.01em; }
+  header p { margin: 0; opacity: 0.9; font-size: 0.9rem; }
+
+  .wrap { max-width: 1200px; margin: 18px auto; padding: 0 14px; }
+  .panel {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+    margin-bottom: 18px;
+  }
+  .panel h2 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .pill {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    padding: 7px 12px;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .pill:hover { border-color: var(--primary); background: #eff6ff; }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 7px rgba(29, 78, 216, 0.24);
+  }
+  .grade-pill.active { background: #0f172a; border-color: #0f172a; }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 11px;
+    margin-top: 10px;
+  }
+  .field label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    background: #fff;
+  }
+
+  .box {
+    border: 1px solid #e2e8f0;
+    background: var(--soft);
+    border-radius: 11px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  .sub-box {
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-top: 10px;
+  }
+  .box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .box-header h3 { margin: 0; font-size: 0.9rem; color: var(--ink); }
+  .mini-links button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  .mini-links button:hover { text-decoration: underline; }
+
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 7px;
+  }
+  .check-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .check-item:hover { border-color: #93c5fd; }
+  .check-item input { accent-color: var(--primary); width: 15px; height: 15px; margin: 0; }
+  .format-chip { background: #eef2ff; border-color: #c7d2fe; font-weight: 600; }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    align-items: center;
+  }
+  .btn {
+    border: 0;
+    padding: 10px 17px;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-dark { background: #0f172a; color: #fff; }
+  .btn-dark:hover { background: #1e293b; }
+  .btn-soft { background: #e2e8f0; color: var(--ink); }
+  .btn-soft:hover { background: #cbd5e1; }
+  .hidden { display: none !important; }
+
+  /* Printable Worksheet Styling */
+  .preview-wrap { background: #e2e8f0; border: 1px solid #cbd5e1; }
+  .worksheet {
+    background: #fff;
+    max-width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 14mm 15mm 16mm;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    color: #000;
+  }
+
+  /* Minimal Header: Name & Date ONLY */
+  .student-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1.5px solid #111;
+    font-size: 1.02em;
+  }
+  .student-top .line-slot {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .student-top .name-slot { flex: 1.6; }
+  .student-top .date-slot { flex: 0.9; }
+  .student-top .fill-rule {
+    flex: 1;
+    border-bottom: 1.2px solid #111;
+    height: 1em;
+    min-width: 90px;
+  }
+
+  /* Sections & Question Grid */
+  .sec-heading {
+    background: #f1f5f9;
+    border-left: 4px solid #111;
+    padding: 5px 10px;
+    margin: 14px 0 9px;
+    font-weight: 800;
+    font-size: 0.95em;
+    display: flex;
+    justify-content: space-between;
+    break-after: avoid;
+  }
+  .q-grid {
+    display: grid;
+    gap: 10px 16px;
+  }
+  .cols-1 { grid-template-columns: 1fr; }
+  .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .q-item {
+    break-inside: avoid;
+    padding: 7px 9px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #fff;
+    line-height: 1.55;
+  }
+  .q-item.compact-item {
+    border: none;
+    border-bottom: 1px dotted #cbd5e1;
+    border-radius: 0;
+    padding: 6px 4px;
+  }
+  .q-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .q-num { font-weight: 800; min-width: 24px; align-self: flex-start; padding-top: 1px; }
+  .q-body { flex: 1; }
+
+  .blank-line {
+    display: inline-block;
+    border-bottom: 1.4px solid #111;
+    min-width: 56px;
+    height: 1em;
+    vertical-align: baseline;
+    margin: 0 3px;
+  }
+  .cmp-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .cmp-side {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .cmp-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 24px;
+    border: 1.5px solid #111;
+    border-radius: 4px;
+    margin: 0 2px;
+    flex-shrink: 0;
+  }
+
+  /* MCQ Options */
+  .mcq-opts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 14px;
+    margin-top: 7px;
+    padding-left: 26px;
+    font-size: 0.96em;
+  }
+  .mcq-opt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 24px;
+  }
+  .opt-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border: 1.2px solid #222;
+    border-radius: 50%;
+    font-size: 0.78em;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* True / False & Error Spot */
+  .tf-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 6px;
+    padding-left: 26px;
+    font-size: 0.92em;
+    font-weight: 600;
+    flex-wrap: wrap;
+  }
+  .cb-sq {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 1.4px solid #111;
+    vertical-align: -2px;
+    margin-right: 4px;
+  }
+
+  /* Match the Following Table */
+  .match-card {
+    grid-column: 1 / -1;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 8px 12px;
+    break-inside: avoid;
+  }
+  .match-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    font-size: 0.95em;
+  }
+  .match-table th {
+    text-align: left;
+    border-bottom: 1.5px solid #111;
+    padding: 4px 6px;
+    font-size: 0.85em;
+    text-transform: uppercase;
+  }
+  .match-table td {
+    padding: 6px 6px;
+    border-bottom: 1px dashed #cbd5e1;
+    vertical-align: middle;
+  }
+  .match-ans-slot { width: 78px; text-align: center; font-weight: 700; }
+
+  /* Math Typography: Crisp Stacked Fractions, Mixed Numbers, Exponents, Roots */
+  .math-expr {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1.07em;
+    letter-spacing: 0.01em;
+  }
+  .math-expr i { font-style: italic; }
+  sup {
+    font-size: 0.72em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.48em;
+    font-weight: 600;
+  }
+  .stackfrac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    line-height: 1.05;
+    margin: 1px 3px;
+    font-size: 0.92em;
+  }
+  .stackfrac .top {
+    border-bottom: 1.3px solid currentColor;
+    padding: 0 4px 1px;
+  }
+  .stackfrac .bottom {
+    padding: 1px 4px 0;
+  }
+  .mixed-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    vertical-align: middle;
+  }
+  .rad {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .rad-val {
+    border-top: 1.2px solid currentColor;
+    padding: 0 2px;
+    margin-left: -1px;
+    line-height: 1.15;
+  }
+  .svg-shape { vertical-align: middle; margin-left: 6px; }
+
+  /* Font Sizes */
+  .size-compact { font-size: 10pt; }
+  .size-standard { font-size: 11.2pt; }
+  .size-large { font-size: 12.8pt; }
+
+  /* Answer Key */
+  .answer-key {
+    margin-top: 22px;
+    border-top: 2px solid #111;
+    padding-top: 12px;
+  }
+  @media screen {
+    .answer-key.hide-screen-only { display: none; }
+  }
+  .answer-key h3 { margin: 0 0 10px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .ans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 14px;
+    font-size: 0.94em;
+  }
+  .ans-entry {
+    break-inside: avoid;
+    padding: 3px 0;
+    border-bottom: 1px dotted #e2e8f0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 760px) {
+    .cols-2, .cols-3, .ans-grid { grid-template-columns: 1fr; }
+    .worksheet { padding: 14px; }
+    .student-top { flex-direction: column; gap: 10px; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body { background: #fff !important; }
+    header, .no-print { display: none !important; }
+    .wrap { max-width: none; margin: 0; padding: 0; }
+    .panel.preview-wrap { background: #fff !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+    .worksheet {
+      max-width: none;
+      width: 100%;
+      min-height: auto;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+    .sec-heading { background: #f3f4f6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .answer-key.page-break { break-before: page; border-top: 0; padding-top: 0; }
+    body.hide-print-key .answer-key { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="no-print">
+  <h1>🧮 Grade 3–9 Math Practice &amp; Worksheet Printer</h1>
+  <p>Basic Maths • Multiplication Tables • Stacked Fractions • Visual Exponents &amp; Algebra • MCQs, True/False, Match &amp; More</p>
+</header>
+
+<div class="wrap">
+  <section class="panel no-print">
+    <h2><span class="step-badge">1</span> Grade Level Preset (Grade 3 to 9)</h2>
+    <div class="pill-row" id="gradeBar">
+      <button type="button" class="pill grade-pill" data-grade="3">Grade 3</button>
+      <button type="button" class="pill grade-pill" data-grade="4">Grade 4</button>
+      <button type="button" class="pill grade-pill" data-grade="5">Grade 5</button>
+      <button type="button" class="pill grade-pill active" data-grade="6">Grade 6</button>
+      <button type="button" class="pill grade-pill" data-grade="7">Grade 7</button>
+      <button type="button" class="pill grade-pill" data-grade="8">Grade 8</button>
+      <button type="button" class="pill grade-pill" data-grade="9">Grade 9</button>
+      <button type="button" class="pill grade-pill" data-grade="all">All (3–9 Mix)</button>
+    </div>
+
+    <h2><span class="step-badge">2</span> Question Formats (Single or Mixed)</h2>
+    <div class="box" style="margin-top:0">
+      <div class="box-header">
+        <h3>Select Assessment Formats</h3>
+        <div class="mini-links">
+          <button type="button" onclick="toggleGroup('.fmt-cb', true)">Select All</button>
+          <button type="button" onclick="toggleGroup('.fmt-cb', false)">Clear</button>
+        </div>
+      </div>
+      <div class="check-grid" id="formatList"></div>
+    </div>
+
+    <h2 style="margin-top:14px"><span class="step-badge">3</span> Math Categories &amp; Topics</h2>
+    <div class="pill-row" id="catBar"></div>
+
+    <!-- Topics Checklist -->
+    <div class="box" id="topicBox" style="margin-top:0">
+      <div class="box-header">
+        <h3 id="topicBoxTitle">Select Topics</h3>
+        <div class="mini-links">
+          <button type="button" onclick="toggleGroup('.topic-cb', true); syncSubPanels()">Select All</button>
+          <button type="button" onclick="toggleGroup('.topic-cb', false); syncSubPanels()">Clear</button>
+        </div>
+      </div>
+      <div class="check-grid" id="topicList"></div>
+    </div>
+
+    <!-- Dedicated Multiplication Tables Controls -->
+    <div class="sub-box hidden" id="tablesPanel">
+      <div class="box-header">
+        <h3>✖️ Multiplication Tables Test Settings</h3>
+      </div>
+      <div class="grid-4" style="margin-top:4px">
+        <div class="field"><label for="tableFrom">Tables From</label><input type="number" id="tableFrom" value="2" min="1" max="50"></div>
+        <div class="field"><label for="tableTo">Tables To</label><input type="number" id="tableTo" value="12" min="1" max="50"></div>
+        <div class="field"><label for="multFrom">Multiplier From</label><input type="number" id="multFrom" value="1" min="0" max="30"></div>
+        <div class="field"><label for="multTo">Multiplier To</label><input type="number" id="multTo" value="10" min="1" max="30"></div>
+      </div>
+      <div class="check-inline" style="margin-top:10px">
+        <label class="check-item"><input type="checkbox" id="tableShuffle" checked> Shuffle table order</label>
+        <label class="check-item"><input type="checkbox" id="tableFullRange"> Generate full exact range (ignores Total Questions in Solve mode)</label>
+        <label class="check-item"><input type="checkbox" id="tableMissingFactor"> Include missing factor (e.g., 7 × ___ = 56)</label>
+      </div>
+    </div>
+
+    <!-- Dedicated Basic Arithmetic Options -->
+    <div class="sub-box" id="basicOpsPanel">
+      <div class="box-header">
+        <h3>➕ Basic Arithmetic Rules</h3>
+      </div>
+      <div class="check-inline">
+        <label class="check-item"><input type="checkbox" id="optNonNegative" checked> Avoid negative answers in Subtraction</label>
+        <label class="check-item"><input type="checkbox" id="optExactDiv" checked> Whole-number exact Division (no remainder)</label>
+        <label class="check-item"><input type="checkbox" id="optMissingTerm"> Include missing-number blanks (e.g., 14 + ___ = 30)</label>
+      </div>
+    </div>
+
+    <!-- Dedicated Fraction Operations Panel -->
+    <div class="sub-box" id="fractionPanel">
+      <div class="box-header">
+        <h3>🍕 Fraction Operations Settings (All 4 Supported)</h3>
+      </div>
+      <div class="check-inline">
+        <label class="check-item"><input type="checkbox" id="fracAdd" checked> Add (+)</label>
+        <label class="check-item"><input type="checkbox" id="fracSub" checked> Subtract (−)</label>
+        <label class="check-item"><input type="checkbox" id="fracMul" checked> Multiply (×)</label>
+        <label class="check-item"><input type="checkbox" id="fracDiv" checked> Divide (÷)</label>
+        <label class="check-item"><input type="checkbox" id="fracImproper"> Include Improper / Mixed Fractions</label>
+        <label class="check-item"><input type="checkbox" id="fracNoNeg" checked> Avoid negative fraction answers</label>
+      </div>
+    </div>
+
+    <!-- Dedicated Algebra & Expressions Options Panel -->
+    <div class="sub-box" id="algebraPanel">
+      <div class="box-header">
+        <h3>🔣 Algebra &amp; Expressions Mode</h3>
+      </div>
+      <div class="check-inline">
+        <label class="check-item"><input type="checkbox" id="algNumOnly" checked> Numbers only (e.g., 3(4 + 2·5), 2<sup>3</sup>(2<sup>2</sup>))</label>
+        <label class="check-item"><input type="checkbox" id="algVarOnly" checked> Variables only (e.g., <i>a</i>(<i>b</i> + <i>cd</i>), <i>a</i><sup><i>m</i></sup>(<i>a</i><sup><i>n</i></sup>), <i>a</i><sup><i>m</i></sup> + (−<i>b</i><sup><i>m</i></sup>))</label>
+        <label class="check-item"><input type="checkbox" id="algBoth" checked> Numbers + Variables (e.g., 2<i>x</i>(3 + 4(<i>y</i>)), 3<i>a</i><sup>2</sup>(4<i>a</i><sup>3</sup>))</label>
+        <label class="check-item"><input type="checkbox" id="algTricky" checked> Include Confusing / Nested Brackets (e.g., <i>a</i>×(<i>b</i> + <i>c</i>(<i>d</i>)))</label>
+      </div>
+    </div>
+
+    <h2 style="margin-top:14px"><span class="step-badge">4</span> Sheet Settings &amp; Print Controls</h2>
+    <div class="grid-4">
+      <div class="field">
+        <label for="qCount">Total Questions</label>
+        <input type="number" id="qCount" value="24" min="1" max="200">
+      </div>
+      <div class="field">
+        <label for="numMin">Min Value</label>
+        <input type="number" id="numMin" value="2" min="0" max="10000">
+      </div>
+      <div class="field">
+        <label for="numMax">Max Value</label>
+        <input type="number" id="numMax" value="50" min="5" max="100000">
+      </div>
+      <div class="field">
+        <label for="maxDen">Max Fraction Denom.</label>
+        <input type="number" id="maxDen" value="10" min="3" max="20">
+      </div>
+      <div class="field">
+        <label for="layoutCols">Column Layout</label>
+        <select id="layoutCols">
+          <option value="auto" selected>Auto (Smart Fit)</option>
+          <option value="1">1 Column (Spacious)</option>
+          <option value="2">2 Columns (Balanced)</option>
+          <option value="3">3 Columns (Compact Drill)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fontSize">Print Font Size</label>
+        <select id="fontSize">
+          <option value="size-compact">Compact (Fits More)</option>
+          <option value="size-standard" selected>Standard (11pt)</option>
+          <option value="size-large">Large (Grade 3–4 Friendly)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="check-grid" style="margin-top:11px">
+      <label class="check-item"><input type="checkbox" id="groupByFormat" checked> Group into Sections (Section A, B, C...)</label>
+      <label class="check-item"><input type="checkbox" id="showScreenKey" checked onchange="renderSheet()"> Show Answer Key in Preview</label>
+      <label class="check-item"><input type="checkbox" id="printKeyOnNewPage" checked> Print Answer Key on Separate Last Page</label>
+      <label class="check-item"><input type="checkbox" id="printStudentOnly" onchange="document.body.classList.toggle('hide-print-key', this.checked)"> Student Copy Only (Hide Key When Printing)</label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="btnGenerate">🎲 Generate Worksheet</button>
+      <button type="button" class="btn btn-dark" id="btnPrint">🖨️ Print / Save as A4 PDF</button>
+      <button type="button" class="btn btn-soft" id="btnShuffle">🔀 Reshuffle Questions</button>
+    </div>
+  </section>
+
+  <section class="panel preview-wrap">
+    <div id="sheet" class="worksheet size-standard"></div>
+  </section>
+</div>
+
+<script>
+/* ============================================================================
+   UTILITIES & VISUAL MATH RENDERERS (Zero raw '^', Zero raw '/' fractions)
+============================================================================ */
+const rand = (a, b) => {
+  a = Math.ceil(a); b = Math.floor(b);
+  if (b < a) [a, b] = [b, a];
+  return Math.floor(Math.random() * (b - a + 1)) + a;
+};
+const pick = arr => arr[rand(0, arr.length - 1)];
+const shuffle = arr => {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = rand(0, i);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+};
+const gcd = (a, b) => {
+  a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b));
+  while (b) { [a, b] = [b, a % b]; }
+  return a || 1;
+};
+const lcm = (a, b) => (a === 0 || b === 0) ? 0 : Math.abs(a * b) / gcd(a, b);
+const isPrime = n => {
+  if (n < 2) return false;
+  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+  return true;
+};
+
+function simpFrac(n, d) {
+  if (d === 0) return [0, 1];
+  if (d < 0) { n = -n; d = -d; }
+  if (n === 0) return [0, 1];
+  const g = gcd(n, d);
+  return [n / g, d / g];
+}
+
+function stackFrac(topHTML, botHTML) {
+  return `<span class="stackfrac"><span class="top">${topHTML}</span><span class="bottom">${botHTML}</span></span>`;
+}
+
+function fracHTML(n, d, allowMixed = false) {
+  const [sn, sd] = simpFrac(n, d);
+  if (sn === 0) return `0`;
+  if (sd === 1) return `${sn}`;
+  const neg = sn < 0 ? '−' : '';
+  const absN = Math.abs(sn);
+  if (allowMixed && absN > sd) {
+    const whole = Math.floor(absN / sd);
+    const rem = absN % sd;
+    if (rem === 0) return `${neg}${whole}`;
+    return `${neg}<span class="mixed-wrap"><span>${whole}</span>${stackFrac(rem, sd)}</span>`;
+  }
+  return `${neg}${stackFrac(absN, sd)}`;
+}
+
+function rawFracHTML(n, d) {
+  if (n < 0) return `−${stackFrac(Math.abs(n), d)}`;
+  return stackFrac(n, d);
+}
+
+function mixedHTML(w, n, d) {
+  return `<span class="mixed-wrap"><span>${w}</span>${stackFrac(n, d)}</span>`;
+}
+
+function powHTML(base, exp) {
+  return `${base}<sup>${exp}</sup>`;
+}
+
+function sqrtHTML(inner, index = '') {
+  return `<span class="rad">${index ? `<sup>${index}</sup>` : ''}√<span class="rad-val">${inner}</span></span>`;
+}
+
+function v(letter) {
+  return `<i>${letter}</i>`;
+}
+
+// Builds a rich option object { key, html } so MCQ & keys ALWAYS display proper stacked fractions & superscripts
+function opt(key, html) {
+  return { key: String(key), html: html !== undefined ? String(html) : String(key) };
+}
+
+function toRoman(num) {
+  const map = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+  let out = '';
+  for (const [val, sym] of map) { while (num >= val) { out += sym; num -= val; } }
+  return out;
+}
+
+function numberToWords(n) {
+  const ones = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  if (n === 0) return 'Zero';
+  const below1000 = x => {
+    let s = '';
+    if (x >= 100) { s += ones[Math.floor(x / 100)] + ' Hundred '; x %= 100; }
+    if (x >= 20) { s += tens[Math.floor(x / 10)] + ' '; x %= 10; }
+    if (x > 0) s += ones[x] + ' ';
+    return s.trim();
+  };
+  let out = '';
+  if (n >= 1000) { out += below1000(Math.floor(n / 1000)) + ' Thousand '; n %= 1000; }
+  if (n > 0) out += below1000(n);
+  return out.trim();
+}
+
+function shadedSVG(num, den, compact = false) {
+  const isCircle = Math.random() < 0.5 && den <= 8;
+  if (isCircle) {
+    const r = compact ? 15 : 19, cx = compact ? 17 : 22, cy = compact ? 17 : 22;
+    const sz = compact ? 34 : 44;
+    let paths = '';
+    for (let i = 0; i < den; i++) {
+      const a1 = (i * 2 * Math.PI) / den - Math.PI / 2;
+      const a2 = ((i + 1) * 2 * Math.PI) / den - Math.PI / 2;
+      const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+      const large = (a2 - a1) > Math.PI ? 1 : 0;
+      const fill = i < num ? '#3b82f6' : '#ffffff';
+      paths += `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${large},1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${fill}" stroke="#111" stroke-width="1.2"/>`;
+    }
+    return `<svg class="svg-shape" style="margin:0" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}">${paths}</svg>`;
+  } else {
+    const w = compact ? 12 : 14, h = compact ? 17 : 20;
+    const vh = h + 4;
+    let rects = '';
+    for (let i = 0; i < den; i++) {
+      const fill = i < num ? '#3b82f6' : '#ffffff';
+      rects += `<rect x="${1 + i * w}" y="2" width="${w}" height="${h}" fill="${fill}" stroke="#111" stroke-width="1.2"/>`;
+    }
+    return `<svg class="svg-shape" style="margin:0" width="${den * w + 3}" height="${vh}" viewBox="0 0 ${den * w + 3} ${vh}">${rects}</svg>`;
+  }
+}
+
+function primeFactorsHTML(n) {
+  let x = n, parts = [];
+  for (let d = 2; d * d <= x; d++) {
+    let cnt = 0;
+    while (x % d === 0) { x /= d; cnt++; }
+    if (cnt > 0) parts.push(cnt > 1 ? powHTML(d, cnt) : `${d}`);
+  }
+  if (x > 1) parts.push(`${x}`);
+  return parts.join(' × ');
+}
+
+/* ============================================================================
+   FORMATS, CATEGORIES & GRADE 3–9 CURRICULUM TOPICS
+============================================================================ */
+const FORMATS = [
+  { id: 'solve',   name: 'Solve / Fill in the Blanks',     section: 'Solve & Fill in the Blanks' },
+  { id: 'mcq',     name: 'Choose the Correct Answer (MCQ)',section: 'Choose the Correct Answer' },
+  { id: 'tf',      name: 'True or False',                  section: 'True or False' },
+  { id: 'compare', name: 'Compare (<, >, =)',              section: 'Compare Using <, > or =' },
+  { id: 'match',   name: 'Match the Following',            section: 'Match the Following' },
+  { id: 'error',   name: 'Spot the Mistake',               section: 'Spot the Mistake' }
+];
+
+const CATEGORIES = [
+  { id: 'mixed',      label: '🌟 Mixed Worksheet' },
+  { id: 'basic',      label: '➕ Basic Maths (+ − × ÷)' },
+  { id: 'tables',     label: '✖️ Tables Test' },
+  { id: 'numbers',    label: '🔢 Number System & Powers' },
+  { id: 'factors',    label: '🧩 Factors, LCM & HCF' },
+  { id: 'fractions',  label: '🍕 Fractions' },
+  { id: 'decimals',   label: '💯 Decimals, % & Interest' },
+  { id: 'ratio',      label: '⚖️ Ratio & Unitary' },
+  { id: 'algebra',    label: '🔣 Algebra & Expressions' },
+  { id: 'geometry',   label: '📐 Geometry, Mensuration & Trig' },
+  { id: 'stats',      label: '📊 Statistics & Probability' }
+];
+
+const TOPICS = [
+  // Basic Maths (All fundamental operations individually selectable!)
+  { id: 'addition',       cat: 'basic',     grades: [3,4,5,6],     name: 'Addition (+)' },
+  { id: 'subtraction',    cat: 'basic',     grades: [3,4,5,6],     name: 'Subtraction (−)' },
+  { id: 'multiplication', cat: 'basic',     grades: [3,4,5,6],     name: 'Multiplication (×)' },
+  { id: 'division',       cat: 'basic',     grades: [3,4,5,6],     name: 'Division (÷)' },
+  { id: 'bodmas',         cat: 'basic',     grades: [5,6,7,8],     name: 'BODMAS / Order of Operations' },
+  { id: 'integers',       cat: 'basic',     grades: [6,7,8,9],     name: 'Negative Integers (+, −, ×, ÷)' },
+  { id: 'money_basic',    cat: 'basic',     grades: [3,4,5],       name: 'Money Calculations (₹)' },
+
+  // Number System, Patterns & Powers
+  { id: 'num_names',      cat: 'numbers',   grades: [3,4],         name: 'Number Names & Digits' },
+  { id: 'place_value',    cat: 'numbers',   grades: [3,4,5],       name: 'Place Value & Expanded Form' },
+  { id: 'patterns',       cat: 'numbers',   grades: [3,4,5,6],     name: 'Skip Counting & Number Patterns' },
+  { id: 'pred_succ',      cat: 'numbers',   grades: [3,4,5,6],     name: 'Predecessor & Successor' },
+  { id: 'even_odd',       cat: 'numbers',   grades: [3,4],         name: 'Even & Odd Numbers' },
+  { id: 'rounding',       cat: 'numbers',   grades: [4,5,6],       name: 'Rounding Off (10, 100, 1000)' },
+  { id: 'roman',          cat: 'numbers',   grades: [4,5,6],       name: 'Roman Numerals' },
+  { id: 'squares_cubes',  cat: 'numbers',   grades: [5,6,7,8,9],   name: 'Squares, Cubes & Roots' },
+  { id: 'exponents',      cat: 'numbers',   grades: [7,8,9],       name: 'Exponents, Laws & Sci. Notation' },
+  { id: 'surds',          cat: 'numbers',   grades: [9],           name: 'Radicals / Surds Simplification' },
+
+  // Factors & Multiples
+  { id: 'lcm',            cat: 'factors',   grades: [4,5,6,7],     name: 'LCM (Least Common Multiple)' },
+  { id: 'hcf',            cat: 'factors',   grades: [4,5,6,7],     name: 'HCF / GCD' },
+  { id: 'prime_comp',     cat: 'factors',   grades: [4,5,6],       name: 'Prime, Composite & Prime Factors' },
+  { id: 'divisibility',   cat: 'factors',   grades: [5,6,7],       name: 'Divisibility Rules' },
+
+  // Fractions
+  { id: 'frac_visual',    cat: 'fractions', grades: [3,4,5],       name: 'Visual Shaded Fractions' },
+  { id: 'frac_ops',       cat: 'fractions', grades: [4,5,6,7,8],   name: 'Fraction Operations (+, −, ×, ÷)' },
+  { id: 'frac_conv',      cat: 'fractions', grades: [4,5,6],       name: 'Improper ↔ Mixed & Simplest Form' },
+
+  // Decimals, Percentages & Interest
+  { id: 'dec_ops',        cat: 'decimals',  grades: [4,5,6,7],     name: 'Decimal Operations (+, −, ×, ÷)' },
+  { id: 'pct_basic',      cat: 'decimals',  grades: [5,6,7,8],     name: 'Percentages & Fraction Equivalents' },
+  { id: 'profit_loss',    cat: 'decimals',  grades: [7,8],         name: 'Profit, Loss & Discount' },
+  { id: 'interest',       cat: 'decimals',  grades: [7,8,9],       name: 'Simple & Compound Interest' },
+
+  // Ratio & Unitary
+  { id: 'ratio_simp',     cat: 'ratio',     grades: [6,7,8],       name: 'Simplify Ratios & Proportions' },
+  { id: 'unitary',        cat: 'ratio',     grades: [4,5,6,7,8],   name: 'Unitary Method Problems' },
+
+  // Algebra & Expressions
+  { id: 'alg_expr',       cat: 'algebra',   grades: [6,7,8,9],     name: 'Algebraic & Tricky Expressions (Brackets & Powers)' },
+  { id: 'alg_eval',       cat: 'algebra',   grades: [6,7,8],       name: 'Substitute & Evaluate Expressions' },
+  { id: 'alg_identities', cat: 'algebra',   grades: [8,9],         name: 'Algebraic Identities & Expansion' },
+  { id: 'alg_eq',         cat: 'algebra',   grades: [6,7,8,9],     name: 'Linear Equations (1 Variable)' },
+  { id: 'alg_factor',     cat: 'algebra',   grades: [8,9],         name: 'Factorizing Quadratics & Polynomials' },
+  { id: 'alg_simul',      cat: 'algebra',   grades: [9],           name: 'Simultaneous Linear Equations (x, y)' },
+
+  // Geometry, Mensuration & Trig
+  { id: 'unit_conv',      cat: 'geometry',  grades: [3,4,5,6],     name: 'Metric & Time Conversions' },
+  { id: 'geo_area',       cat: 'geometry',  grades: [4,5,6,7,8],   name: 'Perimeter, Area & Volume' },
+  { id: 'geo_angles',     cat: 'geometry',  grades: [5,6,7,8],     name: 'Angles & Triangle Sum' },
+  { id: 'pythagoras',     cat: 'geometry',  grades: [7,8,9],       name: 'Pythagoras Theorem' },
+  { id: 'coord_geo',      cat: 'geometry',  grades: [8,9],         name: 'Coordinate Geometry (Midpoint & Distance)' },
+  { id: 'trig_basic',     cat: 'geometry',  grades: [9],           name: 'Trigonometry Basics (sin, cos, tan)' },
+
+  // Statistics & Probability
+  { id: 'stats_mmm',      cat: 'stats',     grades: [5,6,7,8,9],   name: 'Mean, Median, Mode & Range' },
+  { id: 'probability',    cat: 'stats',     grades: [7,8,9],       name: 'Probability (Balls, Dice, Coins)' }
+];
+
+const GRADE_PRESETS = {
+  '3':   { min: 1,  max: 30,  fmts: ['solve','mcq','tf','compare'] },
+  '4':   { min: 2,  max: 60,  fmts: ['solve','mcq','tf','compare'] },
+  '5':   { min: 2,  max: 100, fmts: ['solve','mcq','tf','compare','match'] },
+  '6':   { min: 2,  max: 60,  fmts: ['solve','mcq','tf','compare','match'] },
+  '7':   { min: 3,  max: 50,  fmts: ['solve','mcq','tf','match','error'] },
+  '8':   { min: 4,  max: 45,  fmts: ['solve','mcq','tf','match','error'] },
+  '9':   { min: 4,  max: 40,  fmts: ['solve','mcq','tf','match','error'] },
+  'all': { min: 2,  max: 60,  fmts: ['solve','mcq','tf','compare','match','error'] }
+};
+
+/* ============================================================================
+   ALGEBRA & EXPRESSIONS GENERATOR (Numbers only | Variables only | Both + Tricky)
+============================================================================ */
+function buildAlgebraExpressionAtom(min, max) {
+  const modes = [];
+  if (document.getElementById('algNumOnly')?.checked) modes.push('num');
+  if (document.getElementById('algVarOnly')?.checked) modes.push('var');
+  if (document.getElementById('algBoth')?.checked)    modes.push('both');
+  if (!modes.length) modes.push('both');
+  const tricky = document.getElementById('algTricky')?.checked ?? true;
+  const mode = pick(modes);
+
+  const M = expr => `<span class="math-expr">${expr}</span>`;
+
+  // -------- MODE 1: NUMBERS ONLY --------
+  if (mode === 'num') {
+    const forms = tricky ? [0, 1, 2, 3, 4, 5] : [0, 1, 2];
+    const f = pick(forms);
+    const a = rand(2, 7), b = rand(2, 6), c = rand(2, 5); let d = rand(2, 5); if (c === 2 && d === 2) d = 3;
+
+    if (f === 0) {
+      // a(b + c × d)
+      const ans = a * (b + c * d);
+      const trap1 = a * b + c * d;
+      const trap2 = a * (b + c) * d;
+      const trap3 = (a + b) * (c + d);
+      return {
+        promptHTML: `Evaluate: ${M(`${a}(${b} + ${c} × ${d})`)} =`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(trap1), opt(trap2), opt(trap3)],
+        falseClaimHTML: `${M(`${a}(${b} + ${c} × ${d})`)} = <b>${trap1}</b>`,
+        falseReason: `False (Multiply inside first: ${a} × ${b + c * d} = ${ans})`,
+        cmpLeftHTML: M(`${a}(${b} + ${c} × ${d})`),
+        cmpRightHTML: M(`${a} × ${b} + ${c} × ${d}`),
+        cmpSign: ans > trap1 ? '>' : ans < trap1 ? '<' : '=',
+        matchLeftHTML: M(`${a}(${b} + ${c} × ${d})`),
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `${M(`${a}(${b} + ${c} × ${d}) = ${a} × ${b + c} × ${d} = ${trap2}`)}`,
+        isStepCorrect: false,
+        errorFix: `Multiply ${c} × ${d} first inside brackets → ${ans}`
+      };
+    } else if (f === 1) {
+      // a × (b + c(d))
+      const ans = a * (b + c * d);
+      const trap1 = a * b + c + d;
+      const trap2 = a * (b + c + d);
+      const trap3 = a * b * c * d;
+      return {
+        promptHTML: `Simplify: ${M(`${a} × (${b} + ${c}(${d}))`)} =`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(trap1), opt(trap2), opt(trap3)],
+        falseClaimHTML: `${M(`${a} × (${b} + ${c}(${d}))`)} = <b>${trap2}</b>`,
+        falseReason: `False (${c}(${d}) means ${c} × ${d} = ${c * d}; total = ${ans})`,
+        cmpLeftHTML: M(`${a} × (${b} + ${c}(${d}))`),
+        cmpRightHTML: M(`${a} × (${b} + ${c} + ${d})`),
+        cmpSign: '>',
+        matchLeftHTML: M(`${a} × (${b} + ${c}(${d}))`),
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `${M(`${a} × (${b} + ${c}(${d})) = ${a} × (${b} + ${c * d}) = ${ans}`)}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    } else if (f === 2) {
+      // a^m (a^n) numeric
+      const base = rand(2, 6), m = rand(2, 4); let n = rand(2, 4); if (m === 2 && n === 2) n = 3;
+      const ansH = powHTML(base, m + n);
+      const trap1H = powHTML(base, m * n);
+      const trap2H = powHTML(base * base, m + n);
+      const trap3H = powHTML(base, m + n + 1);
+      return {
+        promptHTML: `Write in exponent form: ${M(`${powHTML(base, m)}(${powHTML(base, n)})`)} =`,
+        answer: opt(`${base}^${m + n}`, M(`<b>${ansH}</b>`)),
+        distractors: [opt(`${base}^${m * n}`, M(trap1H)), opt(`${base * base}^${m + n}`, M(trap2H)), opt(`${base}^${m + n + 1}`, M(trap3H))],
+        falseClaimHTML: `${M(`${powHTML(base, m)}(${powHTML(base, n)}) = ${trap1H}`)}`,
+        falseReason: `False (Add powers: ${m} + ${n} = ${m + n} → ${M(ansH)})`,
+        cmpLeftHTML: M(`${powHTML(base, m)}(${powHTML(base, n)})`),
+        cmpRightHTML: M(powHTML(base, m * n)),
+        cmpSign: (m + n) < (m * n) ? '<' : (m + n) > (m * n) ? '>' : '=',
+        matchLeftHTML: M(`${powHTML(base, m)}(${powHTML(base, n)})`),
+        matchRightHTML: M(`<b>${ansH}</b>`),
+        errorStepHTML: M(`${powHTML(base, m)}(${powHTML(base, n)}) = ${trap1H}`),
+        isStepCorrect: false,
+        errorFix: `When multiplying same bases, add exponents → ${M(ansH)}`
+      };
+    } else if (f === 3) {
+      // a^m + (-b^m) numeric -> a^m - b^m
+      const b1 = rand(4, 7), b2 = rand(2, b1 - 1), p = rand(2, 3);
+      const v1 = Math.pow(b1, p), v2 = Math.pow(b2, p);
+      const ans = v1 - v2;
+      const trap1 = v1 + v2;
+      const trap2 = Math.pow(b1 - b2, p);
+      const trap3 = (b1 - b2) * p;
+      return {
+        promptHTML: `Evaluate: ${M(`${powHTML(b1, p)} + (−${powHTML(b2, p)})`)} =`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(trap1), opt(trap2), opt(trap3)],
+        falseClaimHTML: `${M(`${powHTML(b1, p)} + (−${powHTML(b2, p)})`)} = <b>${trap2}</b>`,
+        falseReason: `False (${v1} − ${v2} = ${ans}, not (${b1} − ${b2})${powHTML('', p)})`,
+        cmpLeftHTML: M(`${powHTML(b1, p)} + (−${powHTML(b2, p)})`),
+        cmpRightHTML: M(powHTML(`(${b1} − ${b2})`, p)),
+        cmpSign: '>',
+        matchLeftHTML: M(`${powHTML(b1, p)} + (−${powHTML(b2, p)})`),
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `${M(`${powHTML(b1, p)} + (−${powHTML(b2, p)}) = ${v1} − ${v2} = ${ans}`)}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    } else if (f === 4) {
+      // a(b - c(d - e))
+      const e = rand(1, 3), d2 = e + rand(1, 3), c2 = rand(2, 3), b2 = c2 * (d2 - e) + rand(2, 8);
+      const ans = a * (b2 - c2 * (d2 - e));
+      const trap1 = a * b2 - c2 * (d2 - e);
+      const trap2 = a * (b2 - c2 * d2 - e);
+      const trap3 = a * (b2 + c2 * (d2 - e));
+      return {
+        promptHTML: `Evaluate: ${M(`${a}(${b2} − ${c2}(${d2} − ${e}))`)} =`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(trap1), opt(trap2), opt(trap3)],
+        falseClaimHTML: `${M(`${a}(${b2} − ${c2}(${d2} − ${e}))`)} = <b>${trap1}</b>`,
+        falseReason: `False (Inner bracket first: ${d2} − ${e} = ${d2 - e}, result = ${ans})`,
+        cmpLeftHTML: M(`${a}(${b2} − ${c2}(${d2} − ${e}))`),
+        cmpRightHTML: M(`${a} × ${b2}`),
+        cmpSign: '<',
+        matchLeftHTML: M(`${a}(${b2} − ${c2}(${d2} − ${e}))`),
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `${M(`${a}(${b2} − ${c2}(${d2} − ${e})) = ${a}(${b2} − ${c2 * (d2 - e)}) = ${ans}`)}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    } else {
+      // (a^m)^n numeric
+      const base = rand(2, 7), m = rand(2, 4); let n = rand(2, 3); if (m === 2 && n === 2) n = 3;
+      const ansH = powHTML(base, m * n);
+      const trap1H = powHTML(base, m + n);
+      const trap2H = powHTML(base * n, m);
+      const trap3H = powHTML(base, m * n + 1);
+      return {
+        promptHTML: `Simplify as a single power: ${M(powHTML(`(${powHTML(base, m)})`, n))} =`,
+        answer: opt(`${base}^${m * n}`, M(`<b>${ansH}</b>`)),
+        distractors: [opt(`${base}^${m + n}`, M(trap1H)), opt(`${base * n}^${m}`, M(trap2H)), opt(`${base}^${m * n + 1}`, M(trap3H))],
+        falseClaimHTML: `${M(`${powHTML(`(${powHTML(base, m)})`, n)} = ${trap1H}`)}`,
+        falseReason: `False (Power of a power multiplies exponents: ${M(ansH)})`,
+        cmpLeftHTML: M(powHTML(`(${powHTML(base, m)})`, n)),
+        cmpRightHTML: M(`${powHTML(base, m)} × ${powHTML(base, n)}`),
+        cmpSign: (m * n) > (m + n) ? '>' : '=',
+        matchLeftHTML: M(powHTML(`(${powHTML(base, m)})`, n)),
+        matchRightHTML: M(`<b>${ansH}</b>`),
+        errorStepHTML: M(`${powHTML(`(${powHTML(base, m)})`, n)} = ${trap1H}`),
+        isStepCorrect: false,
+        errorFix: `Multiply the exponents (${m} × ${n}) → ${M(ansH)}`
+      };
+    }
+  }
+
+  // -------- MODE 2: VARIABLES ONLY --------
+  if (mode === 'var') {
+    const sets = [['a','b','c','d','m','n'], ['p','q','r','s','x','y'], ['x','y','z','w','m','n']];
+    const [A, B, C, D, Mv, Nv] = pick(sets).map(v);
+    const forms = tricky ? [0, 1, 2, 3, 4, 5, 6] : [0, 2, 3];
+    const f = pick(forms);
+
+    if (f === 0) {
+      // a(b + cd)
+      const qH = `${A}(${B} + ${C}${D})`;
+      const ansH = `${A}${B} + ${A}${C}${D}`;
+      const t1 = `${A}${B} + ${C}${D}`;
+      const t2 = `${A}${B}${C}${D}`;
+      const t3 = `${A}${B} + ${A}${C} + ${A}${D}`;
+      return {
+        promptHTML: `Expand: ${M(qH)} =`,
+        answer: opt('ans', M(`<b>${ansH}</b>`)),
+        distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+        falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+        falseReason: `False (Distribute ${M(A)} to both terms → ${M(ansH)})`,
+        cmpLeftHTML: M(qH),
+        cmpRightHTML: M(ansH),
+        cmpSign: '=',
+        matchLeftHTML: M(qH),
+        matchRightHTML: M(`<b>${ansH}</b>`),
+        errorStepHTML: M(`${qH} = ${t3}`),
+        isStepCorrect: false,
+        errorFix: `${M(`${C}${D}`)} is a single product term, so result is ${M(ansH)}`
+      };
+    } else if (f === 1) {
+      // a × (b + c(d))
+      const qH = `${A} × (${B} + ${C}(${D}))`;
+      const ansH = `${A}${B} + ${A}${C}${D}`;
+      const t1 = `${A}${B} + ${C}${D}`;
+      const t2 = `${A}${B} + ${A}${C} + ${D}`;
+      const t3 = `${A}${B}${C} + ${D}`;
+      return {
+        promptHTML: `Expand: ${M(qH)} =`,
+        answer: opt('ans', M(`<b>${ansH}</b>`)),
+        distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+        falseClaimHTML: `${M(`${qH} = ${t2}`)}`,
+        falseReason: `False (${M(`${C}(${D}) = ${C}${D}`)}, then multiply by ${M(A)} → ${M(ansH)})`,
+        cmpLeftHTML: M(qH),
+        cmpRightHTML: M(ansH),
+        cmpSign: '=',
+        matchLeftHTML: M(qH),
+        matchRightHTML: M(`<b>${ansH}</b>`),
+        errorStepHTML: M(`${qH} = ${ansH}`),
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    } else if (f === 2) {
+      // a^m(a^n)
+      const qH = `${powHTML(A, Mv)}(${powHTML(A, Nv)})`;
+      const ansH = powHTML(A, `${Mv} + ${Nv}`);
+      const t1 = powHTML(A, `${Mv}${Nv}`);
+      const t2 = powHTML(`2${A}`, `${Mv} + ${Nv}`);
+      const t3 = powHTML(A, `${Mv} − ${Nv}`);
+      return {
+        promptHTML: `Simplify: ${M(qH)} =`,
+        answer: opt('ans', M(`<b>${ansH}</b>`)),
+        distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+        falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+        falseReason: `False (Product rule adds exponents: ${M(ansH)})`,
+        cmpLeftHTML: M(qH),
+        cmpRightHTML: M(ansH),
+        cmpSign: '=',
+        matchLeftHTML: M(qH),
+        matchRightHTML: M(`<b>${ansH}</b>`),
+        errorStepHTML: M(`${qH} = ${t1}`),
+        isStepCorrect: false,
+        errorFix: `Add exponents instead of multiplying → ${M(ansH)}`
+      };
+    } else if (f === 3) {
+      // a^m + (-b^m)
+      const qH = `${powHTML(A, Mv)} + (−${powHTML(B, Mv)})`;
+      const ansH = `${powHTML(A, Mv)} − ${powHTML(B, Mv)}`;
+      const t1 = powHTML(`(${A} − ${B})`, Mv);
+      const t2 = `${powHTML(A, Mv)} + ${powHTML(B, Mv)}`;
+      const t3 = `−${powHTML(`${A}${B}`, Mv)}`;
+      return {
+        promptHTML: `Simplify: ${M(qH)} =`,
+        answer: opt('ans', M(`<b>${ansH}</b>`)),
+        distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+        falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+        falseReason: `False (Unlike bases cannot be combined under one power: ${M(ansH)})`,
+        cmpLeftHTML: M(qH),
+        cmpRightHTML: M(ansH),
+        cmpSign: '=',
+        matchLeftHTML: M(qH),
+        matchRightHTML: M(`<b>${ansH}</b>`),
+        errorStepHTML: M(`${qH} = ${t1}`),
+        isStepCorrect: false,
+        errorFix: `Exponents do not distribute over subtraction → ${M(ansH)}`
+      };
+    } else if (f === 4) {
+      // a^m / a^n (fraction visual!)
+      const qH = stackFrac(powHTML(A, Mv), powHTML(A, Nv));
+      const ansH = powHTML(A, `${Mv} − ${Nv}`);
+      const t1 = powHTML(A, `${Mv} + ${Nv}`);
+      const t2 = powHTML(A, stackFrac(Mv, Nv));
+      const t3 = powHTML(A, `${Nv} − ${Mv}`);
+      return {
+        promptHTML: `Simplify: ${M(qH)} =`,
+        answer: opt('ans', M(`<b>${ansH}</b>`)),
+        distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+        falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+        falseReason: `False (Quotient rule subtracts exponents: ${M(ansH)})`,
+        cmpLeftHTML: M(qH),
+        cmpRightHTML: M(ansH),
+        cmpSign: '=',
+        matchLeftHTML: M(qH),
+        matchRightHTML: M(`<b>${ansH}</b>`),
+        errorStepHTML: M(`${qH} = ${ansH}`),
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    } else if (f === 5) {
+      // (a^m)^n
+      const qH = powHTML(`(${powHTML(A, Mv)})`, Nv);
+      const ansH = powHTML(A, `${Mv}${Nv}`);
+      const t1 = powHTML(A, `${Mv} + ${Nv}`);
+      const t2 = powHTML(A, `${Mv} − ${Nv}`);
+      const t3 = `${Nv}${powHTML(A, Mv)}`;
+      return {
+        promptHTML: `Simplify: ${M(qH)} =`,
+        answer: opt('ans', M(`<b>${ansH}</b>`)),
+        distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+        falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+        falseReason: `False (Multiply powers: ${M(ansH)})`,
+        cmpLeftHTML: M(qH),
+        cmpRightHTML: M(ansH),
+        cmpSign: '=',
+        matchLeftHTML: M(qH),
+        matchRightHTML: M(`<b>${ansH}</b>`),
+        errorStepHTML: M(`${qH} = ${t1}`),
+        isStepCorrect: false,
+        errorFix: `Multiply exponents: ${M(ansH)}`
+      };
+    } else {
+      // -a(b - c)
+      const qH = `−${A}(${B} − ${C})`;
+      const ansH = `−${A}${B} + ${A}${C}`;
+      const t1 = `−${A}${B} − ${A}${C}`;
+      const t2 = `${A}${B} − ${A}${C}`;
+      const t3 = `−${A}${B} − ${C}`;
+      return {
+        promptHTML: `Expand: ${M(qH)} =`,
+        answer: opt('ans', M(`<b>${ansH}</b>`)),
+        distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+        falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+        falseReason: `False (− × − = +, so ${M(ansH)})`,
+        cmpLeftHTML: M(qH),
+        cmpRightHTML: M(`${A}${C} − ${A}${B}`),
+        cmpSign: '=',
+        matchLeftHTML: M(qH),
+        matchRightHTML: M(`<b>${ansH}</b>`),
+        errorStepHTML: M(`${qH} = ${t1}`),
+        isStepCorrect: false,
+        errorFix: `Negative times negative is positive → ${M(ansH)}`
+      };
+    }
+  }
+
+  // -------- MODE 3: NUMBERS + VARIABLES --------
+  const [X, Y] = pick([['x','y'], ['a','b'], ['p','q']]).map(v);
+  const forms = tricky ? [0, 1, 2, 3, 4] : [0, 2, 3];
+  const f = pick(forms);
+
+  if (f === 0) {
+    // k(m*x + n(y)) -> k*m*x + k*n*y
+    const k = rand(2, 6), m = rand(2, 5), n = rand(2, 5);
+    const qH = `${k}(${m}${X} + ${n}(${Y}))`;
+    const ansH = `${k * m}${X} + ${k * n}${Y}`;
+    const t1 = `${k * m}${X} + ${n}${Y}`;
+    const t2 = `${k + m}${X} + ${k + n}${Y}`;
+    const t3 = `${k * m * n}${X}${Y}`;
+    return {
+      promptHTML: `Expand: ${M(qH)} =`,
+      answer: opt('ans', M(`<b>${ansH}</b>`)),
+      distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+      falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+      falseReason: `False (Distribute ${k} to both terms → ${M(ansH)})`,
+      cmpLeftHTML: M(qH),
+      cmpRightHTML: M(ansH),
+      cmpSign: '=',
+      matchLeftHTML: M(qH),
+      matchRightHTML: M(`<b>${ansH}</b>`),
+      errorStepHTML: M(`${qH} = ${t1}`),
+      isStepCorrect: false,
+      errorFix: `Multiply ${k} × ${n}${Y} as well → ${M(ansH)}`
+    };
+  } else if (f === 1) {
+    // k * (x + m(y + c))
+    const k = rand(2, 4), m = rand(2, 4), c = rand(1, 5);
+    const qH = `${k} × (${X} + ${m}(${Y} + ${c}))`;
+    const ansH = `${k}${X} + ${k * m}${Y} + ${k * m * c}`;
+    const t1 = `${k}${X} + ${k * m}${Y} + ${c}`;
+    const t2 = `${k}${X} + ${m}${Y} + ${m * c}`;
+    const t3 = `${k}${X} + ${k * m}${Y} + ${k * c}`;
+    return {
+      promptHTML: `Expand completely: ${M(qH)} =`,
+      answer: opt('ans', M(`<b>${ansH}</b>`)),
+      distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+      falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+      falseReason: `False (Expand inner bracket first: ${M(`${k}(${X} + ${m}${Y} + ${m * c}) = ${ansH}`)})`,
+      cmpLeftHTML: M(qH),
+      cmpRightHTML: M(ansH),
+      cmpSign: '=',
+      matchLeftHTML: M(qH),
+      matchRightHTML: M(`<b>${ansH}</b>`),
+      errorStepHTML: M(`${qH} = ${ansH}`),
+      isStepCorrect: true,
+      errorFix: 'Correct'
+    };
+  } else if (f === 2) {
+    // k*x^m (p*x^n)
+    const k = rand(2, 6), m = rand(2, 5); let p = rand(2, 6), n = rand(2, 4); if (k === 2 && p === 2) p = 3; if (m === 2 && n === 2) n = 3;
+    const qH = `${k}${powHTML(X, m)}(${p}${powHTML(X, n)})`;
+    const ansH = `${k * p}${powHTML(X, m + n)}`;
+    const t1 = `${k * p}${powHTML(X, m * n)}`;
+    const t2 = `${k + p}${powHTML(X, m + n)}`;
+    const t3 = `${k * p}${powHTML(X, m + n - 1)}`;
+    return {
+      promptHTML: `Multiply & simplify: ${M(qH)} =`,
+      answer: opt('ans', M(`<b>${ansH}</b>`)),
+      distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+      falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+      falseReason: `False (Multiply coefficients, add powers → ${M(ansH)})`,
+      cmpLeftHTML: M(qH),
+      cmpRightHTML: M(ansH),
+      cmpSign: '=',
+      matchLeftHTML: M(qH),
+      matchRightHTML: M(`<b>${ansH}</b>`),
+      errorStepHTML: M(`${qH} = ${t2}`),
+      isStepCorrect: false,
+      errorFix: `Multiply coefficients (${k} × ${p} = ${k * p}) → ${M(ansH)}`
+    };
+  } else if (f === 3) {
+    // k*x^m + (-p*x^m)
+    const k = rand(5, 12), p = rand(2, k - 2), m = rand(2, 4);
+    const qH = `${k}${powHTML(X, m)} + (−${p}${powHTML(X, m)})`;
+    const ansH = `${k - p}${powHTML(X, m)}`;
+    const t1 = `${k + p}${powHTML(X, m)}`;
+    const t2 = `${k - p}${powHTML(X, m * 2)}`;
+    const t3 = `−${k - p}${powHTML(X, m)}`;
+    return {
+      promptHTML: `Simplify: ${M(qH)} =`,
+      answer: opt('ans', M(`<b>${ansH}</b>`)),
+      distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+      falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+      falseReason: `False (${k} + (−${p}) = ${k - p} → ${M(ansH)})`,
+      cmpLeftHTML: M(qH),
+      cmpRightHTML: M(ansH),
+      cmpSign: '=',
+      matchLeftHTML: M(qH),
+      matchRightHTML: M(`<b>${ansH}</b>`),
+      errorStepHTML: M(`${qH} = ${ansH}`),
+      isStepCorrect: true,
+      errorFix: 'Correct'
+    };
+  } else {
+    // (k*x^m) / (p*x^n) where k is multiple of p and m > n
+    const p = rand(2, 5); let q = rand(2, 6); if (p === 2 && q === 2) q = 3; const k = p * q, n = rand(1, 3), m = n + rand(2, 4);
+    const qH = stackFrac(`${k}${powHTML(X, m)}`, `${p}${powHTML(X, n)}`);
+    const ansH = `${q}${powHTML(X, m - n)}`;
+    const t1 = `${q}${powHTML(X, m + n)}`;
+    const t2 = `${k - p}${powHTML(X, m - n)}`;
+    const t3 = `${q}${powHTML(X, m)}`;
+    return {
+      promptHTML: `Simplify: ${M(qH)} =`,
+      answer: opt('ans', M(`<b>${ansH}</b>`)),
+      distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+      falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+      falseReason: `False (Divide ${k} ÷ ${p} = ${q} and subtract powers ${m} − ${n} → ${M(ansH)})`,
+      cmpLeftHTML: M(qH),
+      cmpRightHTML: M(ansH),
+      cmpSign: '=',
+      matchLeftHTML: M(qH),
+      matchRightHTML: M(`<b>${ansH}</b>`),
+      errorStepHTML: M(`${qH} = ${t2}`),
+      isStepCorrect: false,
+      errorFix: `Divide coefficients (${k} ÷ ${p} = ${q}) → ${M(ansH)}`
+    };
+  }
+}
+
+/* ============================================================================
+   CORE ATOMIC PROBLEM GENERATOR (ALL GRADE 3–9 TOPICS)
+============================================================================ */
+function buildAtom(topicId, min, max, grade) {
+  const lo = Math.max(1, min);
+  const hi = Math.max(lo + 5, max);
+  const maxDen = Math.max(3, Math.min(20, Number(document.getElementById('maxDen')?.value) || 10));
+  const M = expr => `<span class="math-expr">${expr}</span>`;
+
+  switch (topicId) {
+    /* ---------- BASIC MATHS ---------- */
+    case 'addition': {
+      const a = rand(min, hi), b = rand(min, hi);
+      const ans = a + b;
+      const missing = document.getElementById('optMissingTerm')?.checked && Math.random() < 0.35;
+      const promptHTML = missing ? `${a} + <span class="blank-line"></span> = ${ans}` : `${a} + ${b} =`;
+      const target = missing ? b : ans;
+      return {
+        promptHTML,
+        answer: opt(target, `<b>${target}</b>`),
+        distractors: [opt(target + 10), opt(Math.abs(target - 2)), opt(target + 1)],
+        falseClaimHTML: `${a} + ${b} = <b>${ans + pick([2, 10, -1])}</b>`,
+        falseReason: `False (${a} + ${b} = ${ans})`,
+        cmpLeftHTML: `${a} + ${b}`,
+        cmpRightHTML: `${ans + pick([-4, 0, 5])}`,
+        cmpSign: null, // calculated dynamically below
+        cmpCalc: [ans, ans + pick([-4, 0, 5])],
+        matchLeftHTML: `${a} + ${b}`,
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `${a} + ${b} = ${ans}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'subtraction': {
+      let a = rand(min, hi), b = rand(min, hi);
+      if (document.getElementById('optNonNegative')?.checked && b > a) [a, b] = [b, a];
+      const ans = a - b;
+      const missing = document.getElementById('optMissingTerm')?.checked && Math.random() < 0.35;
+      const promptHTML = missing ? `${a} − <span class="blank-line"></span> = ${ans}` : `${a} − ${b} =`;
+      const target = missing ? b : ans;
+      return {
+        promptHTML,
+        answer: opt(target, `<b>${target}</b>`),
+        distractors: [opt(target + 2), opt(target + 10), opt(Math.abs(target - 1))],
+        falseClaimHTML: `${a} − ${b} = <b>${ans + pick([2, 10])}</b>`,
+        falseReason: `False (${a} − ${b} = ${ans})`,
+        cmpLeftHTML: `${a} − ${b}`,
+        cmpRightHTML: `${ans}`,
+        cmpCalc: [ans, ans + pick([-3, 0, 3])],
+        matchLeftHTML: `${a} − ${b}`,
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `${a} − ${b} = ${ans + 10}`,
+        isStepCorrect: false,
+        errorFix: `${a} − ${b} = ${ans}`
+      };
+    }
+
+    case 'multiplication': {
+      const lim = Math.min(25, Math.max(12, Math.floor(hi / 2)));
+      const a = rand(Math.max(1, Math.min(min, 10)), lim);
+      const b = rand(2, 15);
+      const ans = a * b;
+      const missing = document.getElementById('optMissingTerm')?.checked && Math.random() < 0.3;
+      const promptHTML = missing ? `${a} × <span class="blank-line"></span> = ${ans}` : `${a} × ${b} =`;
+      const target = missing ? b : ans;
+      return {
+        promptHTML,
+        answer: opt(target, `<b>${target}</b>`),
+        distractors: [opt(target + a), opt(Math.max(1, target - b)), opt(a + b)],
+        falseClaimHTML: `${a} × ${b} = <b>${ans + a}</b>`,
+        falseReason: `False (${a} × ${b} = ${ans})`,
+        cmpLeftHTML: `${a} × ${b}`,
+        cmpRightHTML: `${(a + 1) * (b - 1)}`,
+        cmpSign: ans > (a + 1) * (b - 1) ? '>' : ans < (a + 1) * (b - 1) ? '<' : '=',
+        matchLeftHTML: `${a} × ${b}`,
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `${a} × ${b} = ${ans}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'division': {
+      const exact = document.getElementById('optExactDiv')?.checked ?? true;
+      const b = rand(2, Math.min(15, Math.max(6, Math.floor(hi / 3))));
+      const q = rand(2, Math.min(20, Math.max(8, Math.floor(hi / 2))));
+      if (exact) {
+        const dividend = b * q;
+        return {
+          promptHTML: `${dividend} ÷ ${b} =`,
+          answer: opt(q, `<b>${q}</b>`),
+          distractors: [opt(q + 1), opt(Math.max(1, q - 1)), opt(q + 2)],
+          falseClaimHTML: `${dividend} ÷ ${b} = <b>${q + 2}</b>`,
+          falseReason: `False (${dividend} ÷ ${b} = ${q})`,
+          cmpLeftHTML: `${dividend} ÷ ${b}`,
+          cmpRightHTML: `${q}`,
+          cmpSign: '=',
+          matchLeftHTML: `${dividend} ÷ ${b}`,
+          matchRightHTML: `<b>${q}</b>`,
+          errorStepHTML: `${dividend} ÷ ${b} = ${q}`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      } else {
+        const r = rand(1, b - 1);
+        const dividend = b * q + r;
+        const ansStr = `${q} R ${r}`;
+        return {
+          promptHTML: `${dividend} ÷ ${b} = (Quotient &amp; Remainder)`,
+          answer: opt(ansStr, `<b>${ansStr}</b>`),
+          distractors: [opt(`${q} R ${Math.max(0, r - 1)}`), opt(`${q + 1} R ${r}`), opt(`${q} R ${r + 1}`)],
+          trueClaimHTML: `${dividend} ÷ ${b} gives quotient ${q} and remainder <b>${r}</b>.`,
+          falseClaimHTML: `${dividend} ÷ ${b} gives quotient ${q} and remainder <b>0</b>.`,
+          falseReason: `False (Remainder is ${r})`,
+          cmpLeftHTML: `Remainder of ${dividend} ÷ ${b}`,
+          cmpRightHTML: `0`,
+          cmpSign: '>',
+          matchLeftHTML: `${dividend} ÷ ${b}`,
+          matchRightHTML: `<b>${ansStr}</b>`,
+          errorStepHTML: `${dividend} ÷ ${b} = ${q} R ${r}`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      }
+    }
+
+    case 'bodmas': {
+      const a = rand(2, 12), b = rand(2, 8), c = rand(2, 6);
+      const ans = a + b * c;
+      const trap = (a + b) * c;
+      return {
+        promptHTML: `Simplify: <b>${a} + ${b} × ${c}</b> =`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(trap), opt(ans + c), opt(a * b + c)],
+        falseClaimHTML: `${a} + ${b} × ${c} = <b>${trap}</b>`,
+        falseReason: `False (BODMAS: multiply ${b} × ${c} first → ${ans})`,
+        cmpLeftHTML: `${a} + ${b} × ${c}`,
+        cmpRightHTML: `(${a} + ${b}) × ${c}`,
+        cmpSign: ans < trap ? '<' : '>',
+        matchLeftHTML: `${a} + ${b} × ${c}`,
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `${a} + ${b} × ${c} = ${a + b} × ${c} = ${trap}`,
+        isStepCorrect: false,
+        errorFix: `Multiply first: ${a} + ${b * c} = ${ans}`
+      };
+    }
+
+    case 'integers': {
+      const modeOp = rand(0, 2);
+      if (modeOp === 0) {
+        const a = -rand(2, 18), b = rand(2, 18), ans = a + b;
+        return {
+          promptHTML: `(${a}) + ${b} =`,
+          answer: opt(ans, `<b>${ans}</b>`),
+          distractors: [opt(a - b), opt(-ans), opt(ans + 2)],
+          falseClaimHTML: `(${a}) + ${b} = <b>${a - b}</b>`,
+          falseReason: `False ((${a}) + ${b} = ${ans})`,
+          cmpLeftHTML: `(${a}) + ${b}`,
+          cmpRightHTML: `${a} − ${b}`,
+          cmpSign: '>',
+          matchLeftHTML: `(${a}) + ${b}`,
+          matchRightHTML: `<b>${ans}</b>`,
+          errorStepHTML: `(${a}) + ${b} = ${a - b}`,
+          isStepCorrect: false,
+          errorFix: `Different signs subtract: ${ans}`
+        };
+      } else if (modeOp === 1) {
+        const a = -rand(2, 9), b = -rand(2, 8), ans = a * b;
+        return {
+          promptHTML: `(${a}) × (${b}) =`,
+          answer: opt(ans, `<b>${ans}</b>`),
+          distractors: [opt(-ans), opt(a + b), opt(ans + 3)],
+          falseClaimHTML: `(${a}) × (${b}) = <b>${-ans}</b>`,
+          falseReason: `False (Negative × Negative = +${ans})`,
+          cmpLeftHTML: `(${a}) × (${b})`,
+          cmpRightHTML: `0`,
+          cmpSign: '>',
+          matchLeftHTML: `(${a}) × (${b})`,
+          matchRightHTML: `<b>${ans}</b>`,
+          errorStepHTML: `(${a}) × (${b}) = ${-ans}`,
+          isStepCorrect: false,
+          errorFix: `Negative × Negative is Positive (+${ans})`
+        };
+      } else {
+        const a = -rand(3, 15), b = rand(2, 10), ans = a - b;
+        return {
+          promptHTML: `(${a}) − ${b} =`,
+          answer: opt(ans, `<b>${ans}</b>`),
+          distractors: [opt(a + b), opt(-ans), opt(ans - 2)],
+          falseClaimHTML: `(${a}) − ${b} = <b>${a + b}</b>`,
+          falseReason: `False ((${a}) − ${b} = ${ans})`,
+          cmpLeftHTML: `(${a}) − ${b}`,
+          cmpRightHTML: `(${a}) + ${b}`,
+          cmpSign: '<',
+          matchLeftHTML: `(${a}) − ${b}`,
+          matchRightHTML: `<b>${ans}</b>`,
+          errorStepHTML: `(${a}) − ${b} = ${ans}`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      }
+    }
+
+    case 'money_basic': {
+      const p1 = rand(15, 85), p2 = rand(10, 65), ans = p1 + p2;
+      const paid = Math.ceil(ans / 50) * 50 + 50;
+      const change = paid - ans;
+      if (Math.random() < 0.5) {
+        return {
+          promptHTML: `₹${p1} + ₹${p2} =`,
+          answer: opt(`₹${ans}`, `<b>₹${ans}</b>`),
+          distractors: [opt(`₹${ans + 10}`), opt(`₹${Math.abs(p1 - p2)}`), opt(`₹${ans - 5}`)],
+          falseClaimHTML: `₹${p1} + ₹${p2} = <b>₹${ans + 10}</b>`,
+          falseReason: `False (Total = ₹${ans})`,
+          cmpLeftHTML: `₹${p1} + ₹${p2}`,
+          cmpRightHTML: `₹${paid}`,
+          cmpSign: '<',
+          matchLeftHTML: `₹${p1} + ₹${p2}`,
+          matchRightHTML: `<b>₹${ans}</b>`,
+          errorStepHTML: `₹${p1} + ₹${p2} = ₹${ans}`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      } else {
+        return {
+          promptHTML: `Item costs ₹${ans}. Paid ₹${paid}. Balance =`,
+          answer: opt(`₹${change}`, `<b>₹${change}</b>`),
+          distractors: [opt(`₹${change + 10}`), opt(`₹${Math.max(5, change - 10)}`), opt(`₹${ans}`)],
+          trueClaimHTML: `If you pay ₹${paid} for a ₹${ans} item, change is <b>₹${change}</b>.`,
+          falseClaimHTML: `If you pay ₹${paid} for a ₹${ans} item, change is <b>₹${change + 10}</b>.`,
+          falseReason: `False (₹${paid} − ₹${ans} = ₹${change})`,
+          cmpLeftHTML: `₹${paid} − ₹${ans}`,
+          cmpRightHTML: `₹${change}`,
+          cmpSign: '=',
+          matchLeftHTML: `₹${paid} − ₹${ans}`,
+          matchRightHTML: `<b>₹${change}</b>`,
+          errorStepHTML: `₹${paid} − ₹${ans} = ₹${change}`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      }
+    }
+
+    /* ---------- NUMBER SYSTEM & POWERS ---------- */
+    case 'num_names': {
+      const n = rand(105, grade === '3' ? 999 : 9999);
+      const words = numberToWords(n);
+      return {
+        promptHTML: `Write in digits: <i>${words}</i> =`,
+        answer: opt(n, `<b>${n}</b>`),
+        distractors: [opt(n + 10), opt(n + 100), opt(Math.max(10, n - 10))],
+        trueClaimHTML: `<i>${words}</i> in digits is <b>${n}</b>.`,
+        falseClaimHTML: `<i>${words}</i> in digits is <b>${n + 10}</b>.`,
+        falseReason: `False (${words} = ${n})`,
+        cmpLeftHTML: `${n}`,
+        cmpRightHTML: `${n + 100}`,
+        cmpSign: '<',
+        matchLeftHTML: words,
+        matchRightHTML: `<b>${n}</b>`,
+        errorStepHTML: `${words} = ${n}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'place_value': {
+      const [d1, d2, d3, d4] = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4);
+      const num = d1 * 1000 + d2 * 100 + d3 * 10 + d4;
+      const chosen = pick([{ d: d1, pv: d1 * 1000 }, { d: d2, pv: d2 * 100 }, { d: d3, pv: d3 * 10 }]);
+      return {
+        promptHTML: `Place value of <b>${chosen.d}</b> in <b>${num}</b> =`,
+        answer: opt(chosen.pv, `<b>${chosen.pv}</b>`),
+        distractors: [opt(chosen.d), opt(chosen.pv * 10), opt(Math.max(1, chosen.pv / 10))],
+        trueClaimHTML: `In ${num}, the place value of ${chosen.d} is <b>${chosen.pv}</b>.`,
+        falseClaimHTML: `In ${num}, the place value of ${chosen.d} is <b>${chosen.d}</b>.`,
+        falseReason: `False (Place value is ${chosen.pv}; ${chosen.d} is face value)`,
+        cmpLeftHTML: `Place value of ${chosen.d} in ${num}`,
+        cmpRightHTML: `${chosen.d * 10}`,
+        cmpSign: chosen.pv > chosen.d * 10 ? '>' : '=',
+        matchLeftHTML: `Place value of ${chosen.d} in ${num}`,
+        matchRightHTML: `<b>${chosen.pv}</b>`,
+        errorStepHTML: `${d2 * 100 + d3 * 10 + d4} = ${d2 * 100} + ${d3} + ${d4}`,
+        isStepCorrect: false,
+        errorFix: `Should be ${d2 * 100} + ${d3 * 10} + ${d4}`
+      };
+    }
+
+    case 'patterns': {
+      const start = rand(2, 25), step = rand(3, 12);
+      const seq = [start, start + step, start + 2 * step, start + 3 * step];
+      const ans = start + 4 * step;
+      return {
+        promptHTML: `Next number in pattern: <b>${seq.join(', ')},</b> <span class="blank-line"></span>`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(ans + step), opt(ans - 1), opt(ans + 2)],
+        trueClaimHTML: `Next term after ${seq.join(', ')} is <b>${ans}</b>.`,
+        falseClaimHTML: `Next term after ${seq.join(', ')} is <b>${ans + 2}</b>.`,
+        falseReason: `False (Add ${step} each time → ${ans})`,
+        cmpLeftHTML: `Next in (${seq.join(', ')})`,
+        cmpRightHTML: `${ans}`,
+        cmpSign: '=',
+        matchLeftHTML: `Next: ${seq.join(', ')}, ___`,
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `Pattern ${seq.join(', ')} increases by ${step}, so next is ${ans}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'pred_succ': {
+      const n = rand(lo + 5, hi * 10);
+      const isSucc = Math.random() < 0.5;
+      const ans = isSucc ? n + 1 : n - 1;
+      const word = isSucc ? 'Successor' : 'Predecessor';
+      return {
+        promptHTML: `${word} of <b>${n}</b> =`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(isSucc ? n - 1 : n + 1), opt(n + 10), opt(n - 10)],
+        trueClaimHTML: `The ${word.toLowerCase()} of ${n} is <b>${ans}</b>.`,
+        falseClaimHTML: `The ${word.toLowerCase()} of ${n} is <b>${isSucc ? n - 1 : n + 1}</b>.`,
+        falseReason: `False (${word} of ${n} is ${ans})`,
+        cmpLeftHTML: `Successor of ${n}`,
+        cmpRightHTML: `Predecessor of ${n}`,
+        cmpSign: '>',
+        matchLeftHTML: `${word} of ${n}`,
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `Predecessor of 1000 is 999`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'even_odd': {
+      const n = rand(11, 299);
+      const ans = n % 2 === 0 ? 'Even' : 'Odd';
+      return {
+        promptHTML: `Is <b>${n}</b> Even or Odd?`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(ans === 'Even' ? 'Odd' : 'Even'), opt('Both'), opt('Neither')],
+        trueClaimHTML: `${n} is an <b>${ans.toLowerCase()}</b> number.`,
+        falseClaimHTML: `${n} is an <b>${ans === 'Even' ? 'odd' : 'even'}</b> number.`,
+        falseReason: `False (${n} is ${ans.toLowerCase()})`,
+        cmpLeftHTML: `Remainder of ${n} ÷ 2`,
+        cmpRightHTML: `0`,
+        cmpSign: n % 2 === 0 ? '=' : '>',
+        matchLeftHTML: `${n} is ___`,
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `Sum of two odd numbers is always even.`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'rounding': {
+      const base = pick([10, 100, 1000]);
+      const n = rand(base + 12, base * 9 + 89);
+      const ans = Math.round(n / base) * base;
+      const wrong = ans >= n ? ans - base : ans + base;
+      return {
+        promptHTML: `Round <b>${n}</b> to nearest <b>${base}</b> =`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(wrong), opt(ans + base), opt(n - (n % 10))],
+        trueClaimHTML: `${n} rounded to nearest ${base} is <b>${ans}</b>.`,
+        falseClaimHTML: `${n} rounded to nearest ${base} is <b>${wrong}</b>.`,
+        falseReason: `False (Correct: ${ans})`,
+        cmpLeftHTML: `Round ${n} (nearest ${base})`,
+        cmpRightHTML: `${n}`,
+        cmpSign: ans > n ? '>' : ans < n ? '<' : '=',
+        matchLeftHTML: `${n} (nearest ${base})`,
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `Rounding ${n} to nearest ${base} gives ${ans}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'roman': {
+      const n = rand(6, grade === '4' ? 100 : 450);
+      const rom = toRoman(n);
+      return {
+        promptHTML: `Write <b>${n}</b> in Roman numerals =`,
+        answer: opt(rom, `<b>${rom}</b>`),
+        distractors: [opt(toRoman(n + 1)), opt(toRoman(Math.max(1, n - 1))), opt(toRoman(n + 10))],
+        trueClaimHTML: `Roman numeral for ${n} is <b>${rom}</b>.`,
+        falseClaimHTML: `Roman numeral for ${n} is <b>${toRoman(n + 2)}</b>.`,
+        falseReason: `False (${n} = ${rom})`,
+        cmpLeftHTML: `Roman ${rom}`,
+        cmpRightHTML: `${n + 5}`,
+        cmpSign: '<',
+        matchLeftHTML: `Roman: ${rom}`,
+        matchRightHTML: `<b>${n}</b>`,
+        errorStepHTML: `49 in Roman numerals = IL`,
+        isStepCorrect: false,
+        errorFix: '49 is XLIX (40 + 9)'
+      };
+    }
+
+    case 'squares_cubes': {
+      const k = rand(0, 2);
+      if (k === 0) {
+        const a = rand(3, 20), ans = a * a;
+        return {
+          promptHTML: `Evaluate: ${M(powHTML(a, 2))} =`,
+          answer: opt(ans, `<b>${ans}</b>`),
+          distractors: [opt(a * 2), opt(ans + a), opt(ans - 1)],
+          falseClaimHTML: `${M(powHTML(a, 2))} = <b>${a * 2}</b>`,
+          falseReason: `False (${a} × ${a} = ${ans})`,
+          cmpLeftHTML: M(powHTML(a, 2)),
+          cmpRightHTML: `${a * 2}`,
+          cmpSign: '>',
+          matchLeftHTML: M(powHTML(a, 2)),
+          matchRightHTML: `<b>${ans}</b>`,
+          errorStepHTML: `${M(powHTML(a, 2))} = ${a} × 2 = ${a * 2}`,
+          isStepCorrect: false,
+          errorFix: `Square means ${a} × ${a} = ${ans}`
+        };
+      } else if (k === 1) {
+        const a = rand(2, 9), ans = a * a * a;
+        return {
+          promptHTML: `Evaluate: ${M(powHTML(a, 3))} =`,
+          answer: opt(ans, `<b>${ans}</b>`),
+          distractors: [opt(a * 3), opt(a * a), opt(ans + a)],
+          falseClaimHTML: `${M(powHTML(a, 3))} = <b>${a * 3}</b>`,
+          falseReason: `False (${a} × ${a} × ${a} = ${ans})`,
+          cmpLeftHTML: M(powHTML(a, 3)),
+          cmpRightHTML: M(powHTML(a, 2)),
+          cmpSign: '>',
+          matchLeftHTML: M(powHTML(a, 3)),
+          matchRightHTML: `<b>${ans}</b>`,
+          errorStepHTML: `${M(powHTML(a, 3))} = ${a} × ${a} × ${a} = ${ans}`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      } else {
+        const r = rand(4, 16), sq = r * r;
+        const fakeHalf = sq % 2 === 0 ? sq / 2 : r * 2;
+        return {
+          promptHTML: `Find ${M(sqrtHTML(sq))} =`,
+          answer: opt(r, `<b>${r}</b>`),
+          distractors: [opt(fakeHalf), opt(r + 1), opt(r - 1)],
+          falseClaimHTML: `${M(sqrtHTML(sq))} = <b>${fakeHalf}</b>`,
+          falseReason: `False (${M(sqrtHTML(sq))} = ${r})`,
+          cmpLeftHTML: M(sqrtHTML(sq)),
+          cmpRightHTML: `${r}`,
+          cmpSign: '=',
+          matchLeftHTML: M(sqrtHTML(sq)),
+          matchRightHTML: `<b>${r}</b>`,
+          errorStepHTML: `${M(sqrtHTML(sq))} = ${r}`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      }
+    }
+
+    case 'exponents': {
+      const b = rand(2, 7); let e = rand(2, b <= 3 ? 4 : 3); if (b === 2 && e === 2) e = 3; const ans = Math.pow(b, e);
+      return {
+        promptHTML: `Evaluate: ${M(powHTML(b, e))} =`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(b * e), opt(Math.pow(b, e - 1)), opt(ans + b)],
+        falseClaimHTML: `${M(powHTML(b, e))} = <b>${b * e}</b>`,
+        falseReason: `False (${M(powHTML(b, e))} = ${ans})`,
+        cmpLeftHTML: M(powHTML(b, e)),
+        cmpRightHTML: `${b * e}`,
+        cmpSign: '>',
+        matchLeftHTML: M(powHTML(b, e)),
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `${M(`${powHTML(b, 0)} = 1`)}`,
+        isStepCorrect: true,
+        errorFix: 'Correct (Any non-zero number to power 0 equals 1)'
+      };
+    }
+
+    case 'surds': {
+      const k = rand(2, 5), rad = pick([2, 3, 5, 7]);
+      const n = k * k * rad;
+      const ansH = `${k}${sqrtHTML(rad)}`;
+      const t1 = `${rad}${sqrtHTML(k)}`;
+      const t2 = `${k * k}${sqrtHTML(rad)}`;
+      const t3 = `${k + 1}${sqrtHTML(rad)}`;
+      return {
+        promptHTML: `Simplify: ${M(sqrtHTML(n))} =`,
+        answer: opt(`${k}sqrt${rad}`, M(`<b>${ansH}</b>`)),
+        distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+        falseClaimHTML: `${M(`${sqrtHTML(n)} = ${t2}`)}`,
+        falseReason: `False (${M(`${sqrtHTML(n)} = ${sqrtHTML(`${k * k} × ${rad}`)} = ${ansH}`)})`,
+        cmpLeftHTML: M(sqrtHTML(n)),
+        cmpRightHTML: `${k}`,
+        cmpSign: '>',
+        matchLeftHTML: M(sqrtHTML(n)),
+        matchRightHTML: M(`<b>${ansH}</b>`),
+        errorStepHTML: M(`${sqrtHTML(4)} + ${sqrtHTML(9)} = ${sqrtHTML(13)}`),
+        isStepCorrect: false,
+        errorFix: `${M(`${sqrtHTML(4)} + ${sqrtHTML(9)} = 2 + 3 = 5`)}`
+      };
+    }
+
+    /* ---------- FACTORS, LCM & HCF ---------- */
+    case 'lcm':
+    case 'hcf': {
+      const base = rand(2, 7);
+      const a = base * rand(2, 6);
+      let b = base * rand(2, 7);
+      if (a === b) b += base;
+      const isL = topicId === 'lcm';
+      const ans = isL ? lcm(a, b) : gcd(a, b);
+      const other = isL ? gcd(a, b) : lcm(a, b);
+      const lbl = isL ? 'LCM' : 'HCF';
+      return {
+        promptHTML: `Find <b>${lbl}</b> of <b>${a}</b> and <b>${b}</b> =`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(other), opt(ans * 2), opt(Math.max(1, ans + base))],
+        trueClaimHTML: `${lbl} of ${a} and ${b} is <b>${ans}</b>.`,
+        falseClaimHTML: `${lbl} of ${a} and ${b} is <b>${other}</b>.`,
+        falseReason: `False (${lbl} is ${ans}; ${other} is ${isL ? 'HCF' : 'LCM'})`,
+        cmpLeftHTML: `LCM(${a}, ${b})`,
+        cmpRightHTML: `HCF(${a}, ${b})`,
+        cmpSign: '>',
+        matchLeftHTML: `${lbl}(${a}, ${b})`,
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `${lbl} of ${a} and ${b} = ${ans}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'prime_comp': {
+      if (Math.random() < 0.5) {
+        const n = pick([12, 18, 20, 24, 28, 36, 40, 45, 48, 54, 60, 72]);
+        const ansH = primeFactorsHTML(n);
+        const t1 = primeFactorsHTML(n + 2);
+        const t2 = primeFactorsHTML(Math.max(6, n - 4));
+        const sf = n % 2 === 0 ? 2 : 3;
+        const co = n / sf;
+        const t3 = `${sf} × ${co}`;
+        return {
+          promptHTML: `Prime factorization of <b>${n}</b> =`,
+          answer: opt(ansH, M(`<b>${ansH}</b>`)),
+          distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+          trueClaimHTML: `Prime factorization of ${n} is ${M(`<b>${ansH}</b>`)}.`,
+          falseClaimHTML: `Prime factorization of ${n} is ${M(t3)}.`,
+          falseReason: `False (${co} is not prime → ${M(ansH)})`,
+          cmpLeftHTML: `Smallest prime factor of ${n}`,
+          cmpRightHTML: `2`,
+          cmpSign: n % 2 === 0 ? '=' : '>',
+          matchLeftHTML: `Prime factors of ${n}`,
+          matchRightHTML: M(`<b>${ansH}</b>`),
+          errorStepHTML: `${n} = ${M(ansH)}`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      } else {
+        const isP = Math.random() < 0.5;
+        const n = isP ? pick([11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]) : pick([15, 21, 27, 33, 39, 49, 51, 57, 63]);
+        const ans = isP ? 'Prime' : 'Composite';
+        return {
+          promptHTML: `Is <b>${n}</b> Prime or Composite?`,
+          answer: opt(ans, `<b>${ans}</b>`),
+          distractors: [opt(isP ? 'Composite' : 'Prime'), opt('Neither'), opt('Even')],
+          trueClaimHTML: `${n} is a <b>${ans.toLowerCase()}</b> number.`,
+          falseClaimHTML: `${n} is a <b>${isP ? 'composite' : 'prime'}</b> number.`,
+          falseReason: `False (${n} is ${ans.toLowerCase()})`,
+          cmpLeftHTML: `Factors of ${n}`,
+          cmpRightHTML: `2`,
+          cmpSign: isP ? '=' : '>',
+          matchLeftHTML: `${n} is ___`,
+          matchRightHTML: `<b>${ans}</b>`,
+          errorStepHTML: `1 is a prime number.`,
+          isStepCorrect: false,
+          errorFix: '1 is neither prime nor composite'
+        };
+      }
+    }
+
+    case 'divisibility': {
+      const div = pick([3, 4, 5, 6, 9]);
+      const mult = div * rand(15, 85);
+      const isDiv = Math.random() < 0.5;
+      const num = isDiv ? mult : mult + pick([1, 2]);
+      const ans = isDiv ? 'Yes' : 'No';
+      return {
+        promptHTML: `Is <b>${num}</b> divisible by <b>${div}</b>?`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(isDiv ? 'No' : 'Yes'), opt('Only by 10'), opt('Cannot tell')],
+        trueClaimHTML: `${num} is ${isDiv ? '' : 'not '}divisible by ${div}.`,
+        falseClaimHTML: `${num} is ${isDiv ? 'not ' : ''}divisible by ${div}.`,
+        falseReason: `False (${num} ÷ ${div} ${isDiv ? '= ' + (num / div) : 'leaves a remainder'})`,
+        cmpLeftHTML: `Remainder (${num} ÷ ${div})`,
+        cmpRightHTML: `0`,
+        cmpSign: isDiv ? '=' : '>',
+        matchLeftHTML: `${mult} divisible by ${div}?`,
+        matchRightHTML: `<b>Yes</b>`,
+        errorStepHTML: `Sum of digits of 126 is 9, so 126 is divisible by 9.`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    /* ---------- FRACTIONS (ALL 4 OPERATIONS + STACKED VISUALS EVERYWHERE!) ---------- */
+    case 'frac_visual': {
+      const den = pick([3, 4, 5, 6, 8]);
+      const num = rand(1, den - 1);
+      const [sn, sd] = simpFrac(num, den);
+      const ansH = fracHTML(sn, sd);
+      const svg = shadedSVG(num, den);
+      const unshadedNum = (den - num === num) ? Math.min(den - 1, num + 1) : (den - num);
+      const [d1n, d1d] = simpFrac(unshadedNum, den);
+      const d1 = fracHTML(d1n, d1d);
+      const d2 = rawFracHTML(den, num);
+      const d3 = rawFracHTML(num, den + 1);
+      return {
+        promptHTML: `Shaded fraction: ${svg} =`,
+        answer: opt(`${sn}/${sd}`, `<b>${ansH}</b>`),
+        distractors: [opt(`${d1n}/${d1d}`, d1), opt(`${den}/${num}`, d2), opt(`${num}/${den + 1}`, d3)],
+        trueClaimHTML: `Shaded fraction is ${ansH}: ${svg}`,
+        falseClaimHTML: `Shaded fraction is ${d1}: ${svg}`,
+        falseReason: `False (${num} of ${den} shaded = ${ansH})`,
+        cmpLeftHTML: `Shaded ${svg}`,
+        cmpRightHTML: rawFracHTML(1, 2),
+        cmpSign: (num / den) > 0.5 ? '>' : (num / den) < 0.5 ? '<' : '=',
+        matchLeftHTML: svg,
+        matchRightHTML: `<b>${ansH}</b>`,
+        errorStepHTML: `${num} shaded of ${den} parts = ${rawFracHTML(num, den)}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'frac_ops': {
+      const ops = [];
+      if (document.getElementById('fracAdd')?.checked) ops.push('+');
+      if (document.getElementById('fracSub')?.checked) ops.push('−');
+      if (document.getElementById('fracMul')?.checked) ops.push('×');
+      if (document.getElementById('fracDiv')?.checked) ops.push('÷');
+      if (!ops.length) ops.push('+');
+
+      const op = pick(ops);
+      const allowImp = document.getElementById('fracImproper')?.checked ?? false;
+      const noNeg = document.getElementById('fracNoNeg')?.checked ?? true;
+
+      let d1 = rand(2, maxDen), d2 = rand(2, maxDen);
+      let n1 = allowImp ? rand(1, d1 * 2 - 1) : rand(1, d1 - 1);
+      let n2 = allowImp ? rand(1, d2 * 2 - 1) : rand(1, d2 - 1);
+      if (n1 === d1) n1 = d1 + 1;
+      if (n2 === d2) n2 = d2 + 1;
+
+      if (op === '−' && noNeg) {
+        if (n1 * d2 < n2 * d1) { [n1, d1, n2, d2] = [n2, d2, n1, d1]; }
+        if (n1 * d2 === n2 * d1) {
+          d1 = rand(3, maxDen); d2 = rand(2, maxDen);
+          n1 = d1 - 1; n2 = 1;
+          if (n1 * d2 < n2 * d1) { [n1, d1, n2, d2] = [n2, d2, n1, d1]; }
+          if (n1 * d2 === n2 * d1) { d2 = d1 + 1; }
+        }
+      }
+
+      let rn, rd;
+      if (op === '+')      { rn = n1 * d2 + n2 * d1; rd = d1 * d2; }
+      else if (op === '−') { rn = n1 * d2 - n2 * d1; rd = d1 * d2; }
+      else if (op === '×') { rn = n1 * n2;           rd = d1 * d2; }
+      else                 { rn = n1 * d2;           rd = d1 * n2; }
+
+      const [sn, sd] = simpFrac(rn, rd);
+      const ansKey = `${sn}/${sd}`;
+      const ansH = fracHTML(sn, sd, allowImp);
+
+      // Realistic stacked-fraction distractors (strictly verified != answer)
+      const rawDistractors = [];
+      if (op === '+') {
+        rawDistractors.push([n1 + n2, d1 + d2], [sn + 1, sd], [sn, sd + 1], [sn + 2, sd]);
+      } else if (op === '−') {
+        rawDistractors.push([Math.abs(n1 - n2) || 1, Math.abs(d1 - d2) || (d1 + d2)], [sn + 1, sd], [sn + 2, sd + 1], [sn + 3, sd]);
+      } else if (op === '×') {
+        rawDistractors.push([n1 * d2, d1 * n2], [n1 + n2, d1 * d2], [sn + 1, sd], [sn, sd + 1]);
+      } else {
+        rawDistractors.push([n1 * n2, d1 * d2], [sd, Math.max(1, Math.abs(sn))], [sn + 1, sd], [sn, sd + 1]);
+      }
+
+      const dOpts = [];
+      const seenF = new Set([ansKey]);
+      for (const [dn, dd] of rawDistractors) {
+        if (dd === 0) continue;
+        const [tdn, tdd] = simpFrac(dn, dd);
+        const k = `${tdn}/${tdd}`;
+        if (!seenF.has(k)) {
+          seenF.add(k);
+          dOpts.push(opt(k, fracHTML(tdn, tdd, allowImp)));
+        }
+      }
+      if (!dOpts.length) dOpts.push(opt(`${sn + 1}/${sd}`, fracHTML(sn + 1, sd, allowImp)));
+
+      const trapShow = dOpts[0].html;
+      const exprH = `${rawFracHTML(n1, d1)} ${op} ${rawFracHTML(n2, d2)}`;
+      const errFix = op === '÷'
+        ? `Invert second fraction and multiply → ${ansH}`
+        : op === '×'
+          ? `Multiply numerators together and denominators together → ${ansH}`
+          : `Use a common denominator → ${ansH}`;
+      return {
+        promptHTML: `${exprH} =`,
+        answer: opt(ansKey, `<b>${ansH}</b>`),
+        distractors: dOpts,
+        falseClaimHTML: `${exprH} = ${trapShow}`,
+        falseReason: `False (Correct answer: ${ansH})`,
+        cmpLeftHTML: rawFracHTML(n1, d1),
+        cmpRightHTML: rawFracHTML(n2, d2),
+        cmpSign: (n1 * d2) > (n2 * d1) ? '>' : (n1 * d2) < (n2 * d1) ? '<' : '=',
+        matchLeftHTML: exprH,
+        matchRightHTML: `<b>${ansH}</b>`,
+        errorStepHTML: `${exprH} = ${trapShow}`,
+        isStepCorrect: false,
+        errorFix: errFix
+      };
+    }
+
+    case 'frac_conv': {
+      const d = rand(3, Math.min(10, maxDen)), w = rand(1, 5);
+      let r = rand(1, d - 1);
+      if (r === w) r = (r % (d - 1)) + 1;
+      const imp = w * d + r;
+      const fakeMixed = r !== w ? mixedHTML(r, w, d) : mixedHTML(w + 1, r, d);
+      if (Math.random() < 0.5) {
+        const ansH = mixedHTML(w, r, d);
+        return {
+          promptHTML: `Convert ${rawFracHTML(imp, d)} to a mixed fraction =`,
+          answer: opt(`${w}_${r}/${d}`, `<b>${ansH}</b>`),
+          distractors: [
+            opt(`${w + 1}_${r}/${d}`, mixedHTML(w + 1, r, d)),
+            opt(`fake_${r}_${w}/${d}`, fakeMixed),
+            opt(`${w}_${d - r}/${d}`, mixedHTML(w, d - r, d))
+          ],
+          trueClaimHTML: `${rawFracHTML(imp, d)} as mixed fraction is ${ansH}.`,
+          falseClaimHTML: `${rawFracHTML(imp, d)} as mixed fraction is ${fakeMixed}.`,
+          falseReason: `False (Correct: ${ansH})`,
+          cmpLeftHTML: rawFracHTML(imp, d),
+          cmpRightHTML: `${w + 1}`,
+          cmpSign: '<',
+          matchLeftHTML: rawFracHTML(imp, d),
+          matchRightHTML: `<b>${ansH}</b>`,
+          errorStepHTML: `${mixedHTML(w, r, d)} = ${rawFracHTML(w + r, d)}`,
+          isStepCorrect: false,
+          errorFix: `Multiply ${w} × ${d} + ${r} = ${rawFracHTML(imp, d)}`
+        };
+      } else {
+        const ansH = rawFracHTML(imp, d);
+        return {
+          promptHTML: `Convert ${mixedHTML(w, r, d)} to an improper fraction =`,
+          answer: opt(`${imp}/${d}`, `<b>${ansH}</b>`),
+          distractors: [
+            opt(`${w + r}/${d}`, rawFracHTML(w + r, d)),
+            opt(`${w * r + d}/${d}`, rawFracHTML(w * r + d, d)),
+            opt(`${imp}/${d + 1}`, rawFracHTML(imp, d + 1))
+          ],
+          trueClaimHTML: `${mixedHTML(w, r, d)} = ${ansH}`,
+          falseClaimHTML: `${mixedHTML(w, r, d)} = ${rawFracHTML(w + r, d)}`,
+          falseReason: `False (Correct: ${ansH})`,
+          cmpLeftHTML: mixedHTML(w, r, d),
+          cmpRightHTML: ansH,
+          cmpSign: '=',
+          matchLeftHTML: mixedHTML(w, r, d),
+          matchRightHTML: `<b>${ansH}</b>`,
+          errorStepHTML: `${mixedHTML(w, r, d)} = ${ansH}`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      }
+    }
+
+    /* ---------- DECIMALS, PERCENTAGES & INTEREST ---------- */
+    case 'dec_ops': {
+      const op = pick(['+', '−', '×']);
+      if (op === '×') {
+        const a10 = rand(12, 48), b10 = rand(2, 9);
+        const a = (a10 / 10).toFixed(1), ans = ((a10 * b10) / 10).toFixed(1);
+        return {
+          promptHTML: `${a} × ${b10} =`,
+          answer: opt(ans, `<b>${ans}</b>`),
+          distractors: [opt(((a10 * b10) / 100).toFixed(2)), opt(((a10 * b10)).toFixed(0)), opt(((a10 * b10 + 10) / 10).toFixed(1))],
+          falseClaimHTML: `${a} × ${b10} = <b>${((a10 * b10) / 100).toFixed(2)}</b>`,
+          falseReason: `False (Correct: ${ans})`,
+          cmpLeftHTML: `${a} × ${b10}`,
+          cmpRightHTML: `${a}`,
+          cmpSign: '>',
+          matchLeftHTML: `${a} × ${b10}`,
+          matchRightHTML: `<b>${ans}</b>`,
+          errorStepHTML: `0.5 × 0.2 = 0.10`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      } else {
+        const a10 = rand(15, 95), b10 = rand(11, 65);
+        const big = Math.max(a10, b10), sml = Math.min(a10, b10);
+        const res = op === '+' ? (big + sml) / 10 : (big - sml) / 10;
+        return {
+          promptHTML: `${(big / 10).toFixed(1)} ${op} ${(sml / 10).toFixed(1)} =`,
+          answer: opt(res.toFixed(1), `<b>${res.toFixed(1)}</b>`),
+          distractors: [opt((res + 1).toFixed(1)), opt((res / 10).toFixed(2)), opt(Math.abs(res - 0.2).toFixed(1))],
+          falseClaimHTML: `${(big / 10).toFixed(1)} ${op} ${(sml / 10).toFixed(1)} = <b>${(res + 1.1).toFixed(1)}</b>`,
+          falseReason: `False (Correct: ${res.toFixed(1)})`,
+          cmpLeftHTML: `${(big / 10).toFixed(1)}`,
+          cmpRightHTML: `${(big / 10).toFixed(1)}0`,
+          cmpSign: '=',
+          matchLeftHTML: `${(big / 10).toFixed(1)} ${op} ${(sml / 10).toFixed(1)}`,
+          matchRightHTML: `<b>${res.toFixed(1)}</b>`,
+          errorStepHTML: `0.5 + 0.05 = 0.10`,
+          isStepCorrect: false,
+          errorFix: 'Align decimals: 0.50 + 0.05 = 0.55'
+        };
+      }
+    }
+
+    case 'pct_basic': {
+      const pct = pick([10, 20, 25, 50, 75]);
+      const mult = (pct === 25 || pct === 75) ? 4 : pct === 20 ? 5 : 10;
+      const base = mult * rand(3, 24);
+      const ans = (pct * base) / 100;
+      const [sn, sd] = simpFrac(pct, 100);
+      return {
+        promptHTML: `Find <b>${pct}%</b> of <b>${base}</b> =`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(ans * 2), opt(base - ans), opt(ans + 5)],
+        trueClaimHTML: `${pct}% of ${base} is <b>${ans}</b>.`,
+        falseClaimHTML: `${pct}% of ${base} is <b>${ans + 10}</b>.`,
+        falseReason: `False (${pct}% of ${base} = ${ans})`,
+        cmpLeftHTML: `${pct}%`,
+        cmpRightHTML: rawFracHTML(sn, sd),
+        cmpSign: '=',
+        matchLeftHTML: `${pct}% of ${base}`,
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `${pct}% as a fraction is ${rawFracHTML(sn, sd)}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'profit_loss': {
+      const cp = rand(2, 10) * 100, pct = pick([10, 20, 25]);
+      const profit = (cp * pct) / 100, sp = cp + profit;
+      return {
+        promptHTML: `CP = ₹${cp}, Profit = ${pct}%. Find SP =`,
+        answer: opt(`₹${sp}`, `<b>₹${sp}</b>`),
+        distractors: [opt(`₹${cp - profit}`), opt(`₹${cp + pct}`), opt(`₹${sp + 20}`)],
+        trueClaimHTML: `CP = ₹${cp}, Profit = ${pct}% → SP = <b>₹${sp}</b>.`,
+        falseClaimHTML: `CP = ₹${cp}, Profit = ${pct}% → SP = <b>₹${cp + pct}</b>.`,
+        falseReason: `False (${pct}% of ₹${cp} = ₹${profit}, SP = ₹${sp})`,
+        cmpLeftHTML: `SP (CP ₹${cp}, +${pct}%)`,
+        cmpRightHTML: `₹${cp}`,
+        cmpSign: '>',
+        matchLeftHTML: `CP ₹${cp} + ${pct}% profit`,
+        matchRightHTML: `<b>₹${sp}</b>`,
+        errorStepHTML: `Profit = ${pct}% of ₹${cp} = ₹${profit}; SP = ₹${sp}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'interest': {
+      const p = rand(1, 10) * 400, r = pick([5, 10]), t = 2;
+      const isCI = grade === '8' || grade === '9' ? Math.random() < 0.5 : false;
+      if (!isCI) {
+        const si = (p * r * t) / 100;
+        return {
+          promptHTML: `Simple Interest on ₹${p} at ${r}% p.a. for ${t} yrs =`,
+          answer: opt(`₹${si}`, `<b>₹${si}</b>`),
+          distractors: [opt(`₹${si / 2}`), opt(`₹${si + 50}`), opt(`₹${p + si}`)],
+          trueClaimHTML: `SI on ₹${p} at ${r}% for ${t} years is <b>₹${si}</b>.`,
+          falseClaimHTML: `SI on ₹${p} at ${r}% for ${t} years is <b>₹${si / 2}</b>.`,
+          falseReason: `False (SI = ₹${si})`,
+          cmpLeftHTML: `SI (₹${p}, ${r}%, ${t}y)`,
+          cmpRightHTML: `₹${si}`,
+          cmpSign: '=',
+          matchLeftHTML: `SI: ₹${p}, ${r}%, ${t} yrs`,
+          matchRightHTML: `<b>₹${si}</b>`,
+          errorStepHTML: `SI = ${stackFrac(`${p} × ${r} × ${t}`, '100')} = ₹${si}`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      } else {
+        // Exact integer math: p is multiple of 400 and r in {5, 10} -> zero rounding error
+        const si = (p * r * 2) / 100;
+        const ci = si + (p * r * r) / 10000;
+        const amt = p + ci;
+        return {
+          promptHTML: `Compound Interest on ₹${p} at ${r}% p.a. for 2 yrs =`,
+          answer: opt(`₹${ci}`, `<b>₹${ci}</b>`),
+          distractors: [opt(`₹${si}`), opt(`₹${amt}`), opt(`₹${ci + 25}`)],
+          trueClaimHTML: `CI on ₹${p} at ${r}% for 2 years is <b>₹${ci}</b>.`,
+          falseClaimHTML: `For 2 years at ${r}%, CI equals SI (<b>₹${si}</b>).`,
+          falseReason: `False (CI is ₹${ci}, greater than SI ₹${si})`,
+          cmpLeftHTML: `CI (₹${p}, ${r}%, 2y)`,
+          cmpRightHTML: `SI (₹${p}, ${r}%, 2y)`,
+          cmpSign: '>',
+          matchLeftHTML: `CI: ₹${p}, ${r}%, 2 yrs`,
+          matchRightHTML: `<b>₹${ci}</b>`,
+          errorStepHTML: `For 2 years, CI on ₹${p} at ${r}% = ₹${si}`,
+          isStepCorrect: false,
+          errorFix: `Year 2 earns interest on Year 1 interest → CI = ₹${ci}`
+        };
+      }
+    }
+
+    /* ---------- RATIO & UNITARY ---------- */
+    case 'ratio_simp': {
+      const k = rand(2, 9), a = rand(1, 7); let b = rand(2, 9);
+      if (a === b) b = (b % 9) + 1;
+      const [sa, sb] = simpFrac(a, b);
+      return {
+        promptHTML: `Simplify ratio <b>${a * k} : ${b * k}</b> =`,
+        answer: opt(`${sa}:${sb}`, `<b>${sa} : ${sb}</b>`),
+        distractors: [opt(`${sb}:${sa}`, `${sb} : ${sa}`), opt(`${a * k}:${b}`, `${a * k} : ${b}`), opt(`${sa + 1}:${sb + 1}`, `${sa + 1} : ${sb + 1}`)],
+        trueClaimHTML: `Simplest form of ${a * k} : ${b * k} is <b>${sa} : ${sb}</b>.`,
+        falseClaimHTML: `Simplest form of ${a * k} : ${b * k} is <b>${sb} : ${sa}</b>.`,
+        falseReason: `False (Order matters: ${sa} : ${sb})`,
+        cmpLeftHTML: `${a * k} : ${b * k}`,
+        cmpRightHTML: `${sa} : ${sb}`,
+        cmpSign: '=',
+        matchLeftHTML: `Simplify ${a * k} : ${b * k}`,
+        matchRightHTML: `<b>${sa} : ${sb}</b>`,
+        errorStepHTML: `${a * k} : ${b * k} = ${sa} : ${sb}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'unitary': {
+      const q1 = rand(3, 8), unit = rand(6, 22); let q2 = rand(2, 10); if (q2 === q1) q2++;
+      const tot1 = q1 * unit, ans = q2 * unit;
+      return {
+        promptHTML: `${q1} pens cost ₹${tot1}. Cost of ${q2} pens =`,
+        answer: opt(`₹${ans}`, `<b>₹${ans}</b>`),
+        distractors: [opt(`₹${ans + unit}`), opt(`₹${unit}`), opt(`₹${tot1 + q2}`)],
+        trueClaimHTML: `If ${q1} pens cost ₹${tot1}, 1 pen costs <b>₹${unit}</b>.`,
+        falseClaimHTML: `If ${q1} pens cost ₹${tot1}, 1 pen costs <b>₹${unit + 2}</b>.`,
+        falseReason: `False (₹${tot1} ÷ ${q1} = ₹${unit})`,
+        cmpLeftHTML: `${q2} pens (@₹${unit})`,
+        cmpRightHTML: `₹${tot1}`,
+        cmpSign: ans > tot1 ? '>' : ans < tot1 ? '<' : '=',
+        matchLeftHTML: `${q1} pens = ₹${tot1} → ${q2} pens`,
+        matchRightHTML: `<b>₹${ans}</b>`,
+        errorStepHTML: `1 pen = ₹${tot1} ÷ ${q1} = ₹${unit}; ${q2} pens = ₹${ans}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    /* ---------- ALGEBRA ---------- */
+    case 'alg_expr':
+      return buildAlgebraExpressionAtom(min, max);
+
+    case 'alg_eval': {
+      const m = rand(2, 6), c = rand(1, 12); let x = rand(2, 7); if (m === 2 && x === 2) x = 3; const ans = m * x + c;
+      return {
+        promptHTML: `Find ${M(`${m}${v('x')} + ${c}`)} when ${M(`${v('x')} = ${x}`)}:`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(m + x + c), opt(m * (x + c)), opt(ans + m)],
+        trueClaimHTML: `When ${M(`${v('x')} = ${x}`)}, ${M(`${m}${v('x')} + ${c}`)} = <b>${ans}</b>.`,
+        falseClaimHTML: `When ${M(`${v('x')} = ${x}`)}, ${M(`${m}${v('x')} + ${c}`)} = <b>${m + x + c}</b>.`,
+        falseReason: `False (${m}(${x}) + ${c} = ${ans})`,
+        cmpLeftHTML: M(`${m}${v('x')} + ${c} (${v('x')}=${x})`),
+        cmpRightHTML: `${m * x}`,
+        cmpSign: '>',
+        matchLeftHTML: M(`${m}${v('x')} + ${c} (${v('x')}=${x})`),
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `At x = ${x}, ${m}x + ${c} = ${m}${x} + ${c}`,
+        isStepCorrect: false,
+        errorFix: `${m}x means ${m} × ${x} = ${m * x}, plus ${c} = ${ans}`
+      };
+    }
+
+    case 'alg_identities': {
+      const a = rand(2, 6), kind = rand(0, 2);
+      const X = v('x');
+      if (kind === 0) {
+        // (x + a)^2
+        const qH = powHTML(`(${X} + ${a})`, 2);
+        const ansH = `${powHTML(X, 2)} + ${2 * a}${X} + ${a * a}`;
+        const t1 = `${powHTML(X, 2)} + ${a * a}`;
+        const t2 = `${powHTML(X, 2)} + ${a}${X} + ${a * a}`;
+        const t3 = `${powHTML(X, 2)} + ${2 * a}${X} + ${2 * a}`;
+        return {
+          promptHTML: `Expand: ${M(qH)} =`,
+          answer: opt('ans', M(`<b>${ansH}</b>`)),
+          distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+          falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+          falseReason: `False (Include middle term ${2 * a}x → ${M(ansH)})`,
+          cmpLeftHTML: M(qH),
+          cmpRightHTML: M(ansH),
+          cmpSign: '=',
+          matchLeftHTML: M(qH),
+          matchRightHTML: M(`<b>${ansH}</b>`),
+          errorStepHTML: M(`${qH} = ${t1}`),
+          isStepCorrect: false,
+          errorFix: `Use (a + b)² = a² + 2ab + b² → ${M(ansH)}`
+        };
+      } else if (kind === 1) {
+        // (x - a)^2
+        const qH = powHTML(`(${X} − ${a})`, 2);
+        const ansH = `${powHTML(X, 2)} − ${2 * a}${X} + ${a * a}`;
+        const t1 = `${powHTML(X, 2)} − ${a * a}`;
+        const t2 = `${powHTML(X, 2)} − ${2 * a}${X} − ${a * a}`;
+        const t3 = `${powHTML(X, 2)} + ${2 * a}${X} + ${a * a}`;
+        return {
+          promptHTML: `Expand: ${M(qH)} =`,
+          answer: opt('ans', M(`<b>${ansH}</b>`)),
+          distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+          falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+          falseReason: `False (Correct: ${M(ansH)})`,
+          cmpLeftHTML: M(qH),
+          cmpRightHTML: M(ansH),
+          cmpSign: '=',
+          matchLeftHTML: M(qH),
+          matchRightHTML: M(`<b>${ansH}</b>`),
+          errorStepHTML: M(`${qH} = ${t2}`),
+          isStepCorrect: false,
+          errorFix: `(−${a})² = +${a * a} → ${M(ansH)}`
+        };
+      } else {
+        // (x + a)(x - a)
+        const qH = `(${X} + ${a})(${X} − ${a})`;
+        const ansH = `${powHTML(X, 2)} − ${a * a}`;
+        const t1 = `${powHTML(X, 2)} + ${a * a}`;
+        const t2 = `${powHTML(X, 2)} − ${2 * a}${X} − ${a * a}`;
+        const t3 = `${powHTML(X, 2)} − ${2 * a}`;
+        return {
+          promptHTML: `Expand: ${M(qH)} =`,
+          answer: opt('ans', M(`<b>${ansH}</b>`)),
+          distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+          falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+          falseReason: `False (Difference of squares: ${M(ansH)})`,
+          cmpLeftHTML: M(qH),
+          cmpRightHTML: M(ansH),
+          cmpSign: '=',
+          matchLeftHTML: M(qH),
+          matchRightHTML: M(`<b>${ansH}</b>`),
+          errorStepHTML: M(`${qH} = ${ansH}`),
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      }
+    }
+
+    case 'alg_eq': {
+      const a = rand(2, 7), x = rand(2, 11), b = rand(1, 15), rhs = a * x + b;
+      return {
+        promptHTML: `Solve: ${M(`${a}${v('x')} + ${b} = ${rhs}`)}`,
+        answer: opt(`x=${x}`, M(`<b>${v('x')} = ${x}</b>`)),
+        distractors: [opt(`x=${x + 1}`, M(`${v('x')} = ${x + 1}`)), opt(`x=${rhs - b}`, M(`${v('x')} = ${rhs - b}`)), opt(`x=${Math.max(1, x - 1)}`, M(`${v('x')} = ${Math.max(1, x - 1)}`))],
+        trueClaimHTML: `Solution of ${M(`${a}${v('x')} + ${b} = ${rhs}`)} is ${M(`<b>${v('x')} = ${x}</b>`)}.`,
+        falseClaimHTML: `Solution of ${M(`${a}${v('x')} + ${b} = ${rhs}`)} is ${M(`<b>${v('x')} = ${x + 2}</b>`)}.`,
+        falseReason: `False (${a}(${x}) + ${b} = ${rhs} → x = ${x})`,
+        cmpLeftHTML: M(`${v('x')} in (${a}${v('x')} + ${b} = ${rhs})`),
+        cmpRightHTML: `${x}`,
+        cmpSign: '=',
+        matchLeftHTML: M(`${a}${v('x')} + ${b} = ${rhs}`),
+        matchRightHTML: M(`<b>${v('x')} = ${x}</b>`),
+        errorStepHTML: `${a}x + ${b} = ${rhs} → ${a}x = ${rhs - b} → x = ${x}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'alg_factor': {
+      const r1 = rand(1, 6), r2 = rand(1, 6);
+      const b = r1 + r2, c = r1 * r2, X = v('x');
+      const qH = `${powHTML(X, 2)} + ${b}${X} + ${c}`;
+      const ansH = `(${X} + ${r1})(${X} + ${r2})`;
+      const t1 = `(${X} − ${r1})(${X} − ${r2})`;
+      const t2 = `(${X} + ${b})(${X} + ${c})`;
+      const t3 = `(${X} + ${r1 + 1})(${X} + ${r2})`;
+      return {
+        promptHTML: `Factorize: ${M(qH)} =`,
+        answer: opt('ans', M(`<b>${ansH}</b>`)),
+        distractors: [opt('t1', M(t1)), opt('t2', M(t2)), opt('t3', M(t3))],
+        falseClaimHTML: `${M(`${qH} = ${t1}`)}`,
+        falseReason: `False (All signs positive → ${M(ansH)})`,
+        cmpLeftHTML: M(qH),
+        cmpRightHTML: M(ansH),
+        cmpSign: '=',
+        matchLeftHTML: M(qH),
+        matchRightHTML: M(`<b>${ansH}</b>`),
+        errorStepHTML: M(`${qH} = ${ansH}`),
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'alg_simul': {
+      const x = rand(3, 9), y = rand(1, x - 1);
+      const s = x + y, d = x - y;
+      const X = v('x'), Y = v('y');
+      return {
+        promptHTML: `If ${M(`${X} + ${Y} = ${s}`)} and ${M(`${X} − ${Y} = ${d}`)}, find ${M(`(${X}, ${Y})`)} =`,
+        answer: opt(`(${x},${y})`, `<b>(${x}, ${y})</b>`),
+        distractors: [opt(`(${y},${x})`, `(${y}, ${x})`), opt(`(${x + 1},${y})`, `(${x + 1}, ${y})`), opt(`(${s},${d})`, `(${s}, ${d})`)],
+        trueClaimHTML: `If ${M(`${X} + ${Y} = ${s}`)} and ${M(`${X} − ${Y} = ${d}`)}, then ${M(`${X} = ${x}`)}.`,
+        falseClaimHTML: `If ${M(`${X} + ${Y} = ${s}`)} and ${M(`${X} − ${Y} = ${d}`)}, then ${M(`${X} = ${y}`)}.`,
+        falseReason: `False (Add equations: 2x = ${s + d} → x = ${x}, y = ${y})`,
+        cmpLeftHTML: M(`${X} + ${Y}`),
+        cmpRightHTML: `${s}`,
+        cmpSign: '=',
+        matchLeftHTML: M(`${X}+${Y}=${s}, ${X}−${Y}=${d}`),
+        matchRightHTML: `<b>(${x}, ${y})</b>`,
+        errorStepHTML: `Adding x+y=${s} and x−y=${d} gives 2x=${s + d}, so x=${x}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    /* ---------- GEOMETRY, MENSURATION & TRIG ---------- */
+    case 'unit_conv': {
+      const m = rand(0, 2);
+      if (m === 0) {
+        const km = rand(2, 15);
+        return {
+          promptHTML: `Convert <b>${km} km</b> to metres =`,
+          answer: opt(`${km * 1000}m`, `<b>${km * 1000} m</b>`),
+          distractors: [opt(`${km * 100}m`, `${km * 100} m`), opt(`${km * 10}m`, `${km * 10} m`), opt(`${km * 10000}m`, `${km * 10000} m`)],
+          trueClaimHTML: `${km} km = <b>${km * 1000} m</b>`,
+          falseClaimHTML: `${km} km = <b>${km * 100} m</b>`,
+          falseReason: `False (1 km = 1000 m → ${km * 1000} m)`,
+          cmpLeftHTML: `${km} km`,
+          cmpRightHTML: `${km * 1000} m`,
+          cmpSign: '=',
+          matchLeftHTML: `${km} km`,
+          matchRightHTML: `<b>${km * 1000} m</b>`,
+          errorStepHTML: `${km} km = ${km * 100} m`,
+          isStepCorrect: false,
+          errorFix: `Multiply by 1000 → ${km * 1000} m`
+        };
+      } else if (m === 1) {
+        const hrs = rand(2, 6);
+        return {
+          promptHTML: `Convert <b>${hrs} hours</b> to minutes =`,
+          answer: opt(`${hrs * 60}m`, `<b>${hrs * 60} mins</b>`),
+          distractors: [opt(`${hrs * 100}m`, `${hrs * 100} mins`), opt(`${hrs * 30}m`, `${hrs * 30} mins`), opt(`${hrs * 60 + 10}m`, `${hrs * 60 + 10} mins`)],
+          trueClaimHTML: `${hrs} hours = <b>${hrs * 60} mins</b>`,
+          falseClaimHTML: `${hrs} hours = <b>${hrs * 100} mins</b>`,
+          falseReason: `False (1 hr = 60 mins → ${hrs * 60} mins)`,
+          cmpLeftHTML: `${hrs} hours`,
+          cmpRightHTML: `${hrs * 50} mins`,
+          cmpSign: '>',
+          matchLeftHTML: `${hrs} hours`,
+          matchRightHTML: `<b>${hrs * 60} mins</b>`,
+          errorStepHTML: `${hrs} hours = ${hrs * 60} minutes`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      } else {
+        const kg = rand(2, 12);
+        return {
+          promptHTML: `Convert <b>${kg} kg</b> to grams =`,
+          answer: opt(`${kg * 1000}g`, `<b>${kg * 1000} g</b>`),
+          distractors: [opt(`${kg * 100}g`, `${kg * 100} g`), opt(`${kg * 500}g`, `${kg * 500} g`), opt(`${kg * 10}g`, `${kg * 10} g`)],
+          trueClaimHTML: `${kg} kg = <b>${kg * 1000} g</b>`,
+          falseClaimHTML: `${kg} kg = <b>${kg * 100} g</b>`,
+          falseReason: `False (1 kg = 1000 g → ${kg * 1000} g)`,
+          cmpLeftHTML: `${kg} kg`,
+          cmpRightHTML: `${kg * 1000} g`,
+          cmpSign: '=',
+          matchLeftHTML: `${kg} kg`,
+          matchRightHTML: `<b>${kg * 1000} g</b>`,
+          errorStepHTML: `${kg} kg = ${kg * 1000} g`,
+          isStepCorrect: true,
+          errorFix: 'Correct'
+        };
+      }
+    }
+
+    case 'geo_area': {
+      const l = rand(4, 15), w = rand(2, 10), isArea = Math.random() < 0.55;
+      const ans = isArea ? l * w : 2 * (l + w);
+      const unit = isArea ? `cm<sup>2</sup>` : `cm`;
+      const lbl = isArea ? 'Area' : 'Perimeter';
+      return {
+        promptHTML: `Rectangle (${l} cm × ${w} cm): Find <b>${lbl}</b> =`,
+        answer: opt(`${ans}_${lbl}`, `<b>${ans} ${unit}</b>`),
+        distractors: [
+          opt(`o1`, `${isArea ? 2 * (l + w) : l * w} ${unit}`),
+          opt(`o2`, `${l + w} ${unit}`),
+          opt(`o3`, `${ans + 4} ${unit}`)
+        ],
+        trueClaimHTML: `${lbl} of a ${l} cm × ${w} cm rectangle is <b>${ans} ${unit}</b>.`,
+        falseClaimHTML: `${lbl} of a ${l} cm × ${w} cm rectangle is <b>${l + w} ${unit}</b>.`,
+        falseReason: `False (${lbl} = ${ans} ${unit})`,
+        cmpLeftHTML: `Area (${l}×${w} rect)`,
+        cmpRightHTML: `Perimeter (${l}×${w} rect)`,
+        cmpSign: (l * w) > 2 * (l + w) ? '>' : (l * w) < 2 * (l + w) ? '<' : '=',
+        matchLeftHTML: `${lbl} (${l}×${w} rect)`,
+        matchRightHTML: `<b>${ans} ${unit}</b>`,
+        errorStepHTML: `Area of square of side ${w} cm = ${w * w} cm<sup>2</sup>`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'geo_angles': {
+      const a1 = rand(35, 85), a2 = rand(30, 75), a3 = 180 - (a1 + a2);
+      return {
+        promptHTML: `Triangle angles: <b>${a1}°</b>, <b>${a2}°</b>. Find 3rd angle =`,
+        answer: opt(`${a3}°`, `<b>${a3}°</b>`),
+        distractors: [opt(`${90 - a1}°`), opt(`${360 - a1 - a2}°`), opt(`${a3 + 10}°`)],
+        trueClaimHTML: `A triangle can have angles ${a1}°, ${a2}°, and <b>${a3}°</b>.`,
+        falseClaimHTML: `A triangle can have angles ${a1}°, ${a2}°, and <b>${a3 + 15}°</b>.`,
+        falseReason: `False (Angles of a triangle sum to 180°)`,
+        cmpLeftHTML: `Sum of triangle angles`,
+        cmpRightHTML: `180°`,
+        cmpSign: '=',
+        matchLeftHTML: `3rd angle (${a1}°, ${a2}°)`,
+        matchRightHTML: `<b>${a3}°</b>`,
+        errorStepHTML: `Complement of 30° = 150°`,
+        isStepCorrect: false,
+        errorFix: 'Complementary angles sum to 90° (90° − 30° = 60°)'
+      };
+    }
+
+    case 'pythagoras': {
+      const triples = [[3,4,5], [5,12,13], [6,8,10], [8,15,17], [9,12,15], [7,24,25]];
+      const [a, b, c] = pick(triples);
+      return {
+        promptHTML: `Right triangle legs ${a} cm &amp; ${b} cm. Hypotenuse =`,
+        answer: opt(`${c}cm`, `<b>${c} cm</b>`),
+        distractors: [opt(`${a + b}cm`, `${a + b} cm`), opt(`${c + 2}cm`, `${c + 2} cm`), opt(`${Math.abs(b - a)}cm`, `${Math.abs(b - a)} cm`)],
+        trueClaimHTML: `For legs ${a} cm and ${b} cm, hypotenuse is <b>${c} cm</b>.`,
+        falseClaimHTML: `For legs ${a} cm and ${b} cm, hypotenuse is <b>${a + b} cm</b>.`,
+        falseReason: `False (${M(`${powHTML(a, 2)} + ${powHTML(b, 2)} = ${powHTML(c, 2)}`)} → ${c} cm)`,
+        cmpLeftHTML: M(`${powHTML(a, 2)} + ${powHTML(b, 2)}`),
+        cmpRightHTML: M(powHTML(c, 2)),
+        cmpSign: '=',
+        matchLeftHTML: `Hypotenuse (${a}, ${b})`,
+        matchRightHTML: `<b>${c} cm</b>`,
+        errorStepHTML: M(`${powHTML(a, 2)} + ${powHTML(b, 2)} = ${c * c} → c = ${c}`),
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'coord_geo': {
+      const x1 = rand(0, 6) * 2, y1 = rand(0, 6) * 2;
+      const x2 = rand(1, 6) * 2, y2 = rand(1, 6) * 2;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      return {
+        promptHTML: `Midpoint of (${x1}, ${y1}) and (${x2}, ${y2}) =`,
+        answer: opt(`(${mx},${my})`, `<b>(${mx}, ${my})</b>`),
+        distractors: [opt(`(${x1 + x2},${y1 + y2})`, `(${x1 + x2}, ${y1 + y2})`), opt(`(${my},${mx})`, `(${my}, ${mx})`), opt(`(${mx + 1},${my})`, `(${mx + 1}, ${my})`)],
+        trueClaimHTML: `Midpoint of (${x1}, ${y1}) and (${x2}, ${y2}) is <b>(${mx}, ${my})</b>.`,
+        falseClaimHTML: `Midpoint of (${x1}, ${y1}) and (${x2}, ${y2}) is <b>(${x1 + x2}, ${y1 + y2})</b>.`,
+        falseReason: `False (Divide sums by 2 → (${mx}, ${my}))`,
+        cmpLeftHTML: `x-midpoint of (${x1}, ${y1}) &amp; (${x2}, ${y2})`,
+        cmpRightHTML: `${mx}`,
+        cmpSign: '=',
+        matchLeftHTML: `Midpoint (${x1},${y1})–(${x2},${y2})`,
+        matchRightHTML: `<b>(${mx}, ${my})</b>`,
+        errorStepHTML: `Midpoint = (${stackFrac(`${x1}+${x2}`, 2)}, ${stackFrac(`${y1}+${y2}`, 2)}) = (${mx}, ${my})`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'trig_basic': {
+      const bank = [
+        { q: 'sin 30°', aKey: '1/2',  aH: stackFrac(1, 2), d: [opt('rt3/2', stackFrac(sqrtHTML(3), 2)), opt('1', '1'), opt('0', '0')] },
+        { q: 'cos 60°', aKey: '1/2',  aH: stackFrac(1, 2), d: [opt('rt3/2', stackFrac(sqrtHTML(3), 2)), opt('1', '1'), opt('1/rt2', stackFrac(1, sqrtHTML(2)))] },
+        { q: 'tan 45°', aKey: '1',    aH: '1',             d: [opt('0', '0'), opt('1/2', stackFrac(1, 2)), opt('rt3', sqrtHTML(3))] },
+        { q: 'sin 90°', aKey: '1',    aH: '1',             d: [opt('0', '0'), opt('1/2', stackFrac(1, 2)), opt('rt3/2', stackFrac(sqrtHTML(3), 2))] },
+        { q: 'cos 30°', aKey: 'rt3/2',aH: stackFrac(sqrtHTML(3), 2), d: [opt('1/2', stackFrac(1, 2)), opt('1', '1'), opt('1/rt3', stackFrac(1, sqrtHTML(3)))] },
+        { q: 'sin 45°', aKey: '1/rt2',aH: stackFrac(1, sqrtHTML(2)), d: [opt('1/2', stackFrac(1, 2)), opt('1', '1'), opt('rt3/2', stackFrac(sqrtHTML(3), 2))] }
+      ];
+      const item = pick(bank);
+      return {
+        promptHTML: `Exact value of <b>${item.q}</b> =`,
+        answer: opt(item.aKey, M(`<b>${item.aH}</b>`)),
+        distractors: item.d.map(x => opt(x.key, M(x.html))),
+        trueClaimHTML: `<b>${item.q}</b> = ${M(`<b>${item.aH}</b>`)}`,
+        falseClaimHTML: `<b>${item.q}</b> = ${M(item.d[0].html)}`,
+        falseReason: `False (${item.q} = ${M(item.aH)})`,
+        cmpLeftHTML: `sin 30°`,
+        cmpRightHTML: `cos 60°`,
+        cmpSign: '=',
+        matchLeftHTML: `<b>${item.q}</b>`,
+        matchRightHTML: M(`<b>${item.aH}</b>`),
+        errorStepHTML: `${item.q} = ${M(item.aH)}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    /* ---------- STATISTICS & PROBABILITY ---------- */
+    case 'stats_mmm': {
+      const m = rand(4, 15);
+      const nums = shuffle([m - 3, m, m, m + 1, m + 2]);
+      const kind = pick(['Median', 'Mode', 'Range']);
+      const ans = kind === 'Range' ? 5 : m;
+      return {
+        promptHTML: `Find <b>${kind}</b> of: <b>${nums.join(', ')}</b> =`,
+        answer: opt(ans, `<b>${ans}</b>`),
+        distractors: [opt(ans + 1), opt(Math.max(1, ans - 2)), opt(m + 2)],
+        trueClaimHTML: `${kind} of (${nums.join(', ')}) is <b>${ans}</b>.`,
+        falseClaimHTML: `${kind} of (${nums.join(', ')}) is <b>${ans + 2}</b>.`,
+        falseReason: `False (${kind} = ${ans})`,
+        cmpLeftHTML: `Range of (${nums.join(', ')})`,
+        cmpRightHTML: `5`,
+        cmpSign: '=',
+        matchLeftHTML: `${kind} (${nums.join(', ')})`,
+        matchRightHTML: `<b>${ans}</b>`,
+        errorStepHTML: `Range = Highest − Lowest = ${m + 2} − ${m - 3} = 5`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+
+    case 'probability':
+    default: {
+      const red = rand(2, 5), blue = rand(2, 5), total = red + blue;
+      const [sn, sd] = simpFrac(red, total);
+      const ansH = fracHTML(sn, sd);
+      const [bn, bd] = simpFrac(blue, total);
+      return {
+        promptHTML: `Bag has ${red} red &amp; ${blue} blue balls. P(Red) =`,
+        answer: opt(`${sn}/${sd}`, `<b>${ansH}</b>`),
+        distractors: [
+          opt(`${bn}/${bd}`, fracHTML(bn, bd)),
+          opt(`${red}/${blue}`, rawFracHTML(red, blue)),
+          opt(`${total}/${red}`, rawFracHTML(total, red))
+        ],
+        trueClaimHTML: `Bag has ${red} red &amp; ${blue} blue balls: P(Red) = ${ansH}.`,
+        falseClaimHTML: `Probability of an impossible event is <b>1</b>.`,
+        falseReason: `False (Impossible = 0; Certain = 1)`,
+        cmpLeftHTML: `P(Red: ${red}R, ${blue}B)`,
+        cmpRightHTML: `1`,
+        cmpSign: '<',
+        matchLeftHTML: `P(Red: ${red}R, ${blue}B)`,
+        matchRightHTML: `<b>${ansH}</b>`,
+        errorStepHTML: `Probability of even number on a fair die = ${stackFrac(1, 2)}`,
+        isStepCorrect: true,
+        errorFix: 'Correct'
+      };
+    }
+  }
+}
+
+/* ============================================================================
+   MULTIPLICATION TABLES ATOM BUILDER (Range + Shuffle + Missing Factor)
+============================================================================ */
+function buildTableAtom(a, b, allowMissing) {
+  const prod = a * b;
+  const missing = allowMissing && Math.random() < 0.35;
+  const promptHTML = missing ? `${a} × <span class="blank-line"></span> = ${prod}` : `${a} × ${b} =`;
+  const target = missing ? b : prod;
+  return {
+    promptHTML,
+    answer: opt(target, `<b>${target}</b>`),
+    distractors: [opt(target + a), opt(Math.max(1, target - b)), opt(target + 1)],
+    falseClaimHTML: `${a} × ${b} = <b>${prod + a}</b>`,
+    falseReason: `False (${a} × ${b} = ${prod})`,
+    cmpLeftHTML: `${a} × ${b}`,
+    cmpRightHTML: `${(a + 1) * Math.max(1, b - 1)}`,
+    cmpSign: prod > (a + 1) * Math.max(1, b - 1) ? '>' : prod < (a + 1) * Math.max(1, b - 1) ? '<' : '=',
+    matchLeftHTML: `${a} × ${b}`,
+    matchRightHTML: `<b>${prod}</b>`,
+    errorStepHTML: `${a} × ${b} = ${prod + Math.max(1, a)}`,
+    isStepCorrect: false,
+    errorFix: `${a} × ${b} = ${prod}`
+  };
+}
+
+
+/* ============================================================================
+   DEDICATED COMPARE (<, >, =) GENERATOR
+   Ensures single-line layout, matching units, and genuine <, >, = variety
+============================================================================ */
+function cmpSignOf(lv, rv) {
+  const diff = lv - rv;
+  if (Math.abs(diff) < 1e-9) return '=';
+  return diff > 0 ? '>' : '<';
+}
+
+function buildCompareQuestion(topicId, min, max, grade, tablePair = null) {
+  const lo = Math.max(1, min);
+  const hi = Math.max(lo + 5, max);
+  const maxDen = Math.max(3, Math.min(20, Number(document.getElementById('maxDen')?.value) || 10));
+  const M = expr => `<span class="math-expr">${expr}</span>`;
+  const make = (leftHTML, rightHTML, lv, rv) => {
+    const sign = cmpSignOf(lv, rv);
+    return {
+      fmt: 'compare',
+      leftHTML,
+      rightHTML,
+      answerKeyHTML: `<b>${sign}</b> (${leftHTML} ${sign} ${rightHTML})`
+    };
+  };
+
+  if (tablePair) {
+    const [a, b] = tablePair;
+    const lv = a * b;
+    const mode = pick(['equal', 'nearExpr', 'offset']);
+    if (mode === 'equal') {
+      const c = b, d = a;
+      return make(`${a} × ${b}`, `${c} × ${d}`, lv, c * d);
+    } else if (mode === 'nearExpr') {
+      const c = Math.max(1, a + pick([-1, 1]));
+      const d = Math.max(1, b + pick([-1, 1]));
+      return make(`${a} × ${b}`, `${c} × ${d}`, lv, c * d);
+    } else {
+      const rv = Math.max(0, lv + pick([-a, -2, 0, 2, a]));
+      return make(`${a} × ${b}`, `${rv}`, lv, rv);
+    }
+  }
+
+  switch (topicId) {
+    case 'addition': {
+      const a = rand(min, hi), b = rand(min, hi), lv = a + b;
+      if (Math.random() < 0.5) {
+        const rv = Math.max(0, lv + pick([-5, -2, 0, 2, 5]));
+        return make(`${a} + ${b}`, `${rv}`, lv, rv);
+      }
+      const c = rand(min, hi), d = Math.max(0, lv - c + pick([-4, 0, 4]));
+      return make(`${a} + ${b}`, `${c} + ${d}`, lv, c + d);
+    }
+    case 'subtraction': {
+      let a = rand(lo, hi), b = rand(min, hi);
+      const noNeg = document.getElementById('optNonNegative')?.checked;
+      if (noNeg && b > a) [a, b] = [b, a];
+      const lv = a - b;
+      const rv = noNeg ? Math.max(0, lv + pick([-4, -1, 0, 1, 4])) : lv + pick([-4, -1, 0, 1, 4]);
+      return make(`${a} − ${b}`, `${rv}`, lv, rv);
+    }
+    case 'multiplication': {
+      const lim = Math.min(20, Math.max(10, Math.floor(hi / 2)));
+      const a = rand(2, lim), b = rand(2, 12), lv = a * b;
+      const c = Math.max(2, a + pick([-2, -1, 0, 1, 2]));
+      const d = Math.max(2, b + pick([-2, -1, 1, 2]));
+      if (Math.random() < 0.35) return make(`${a} × ${b}`, `${lv}`, lv, lv);
+      return make(`${a} × ${b}`, `${c} × ${d}`, lv, c * d);
+    }
+    case 'division': {
+      const b = rand(2, 12), q = rand(2, 15), dividend = b * q;
+      if (Math.random() < 0.5) {
+        const rv = Math.max(1, q + pick([-2, -1, 0, 1, 2]));
+        return make(`${dividend} ÷ ${b}`, `${rv}`, q, rv);
+      }
+      const b2 = rand(2, 12), q2 = Math.max(1, q + pick([-2, 0, 2]));
+      return make(`${dividend} ÷ ${b}`, `${b2 * q2} ÷ ${b2}`, q, q2);
+    }
+    case 'bodmas': {
+      const a = rand(2, 10), b = rand(2, 6), c = rand(2, 5);
+      const lv = a + b * c;
+      const kind = pick(['swap', 'num']);
+      if (kind === 'swap') {
+        const rv = (a + b) * c;
+        return Math.random() < 0.5
+          ? make(`${a} + ${b} × ${c}`, `(${a} + ${b}) × ${c}`, lv, rv)
+          : make(`(${a} + ${b}) × ${c}`, `${a} + ${b} × ${c}`, rv, lv);
+      }
+      const rv = lv + pick([-3, 0, 3, (a + b) * c - lv]);
+      return make(`${a} + ${b} × ${c}`, `${rv}`, lv, rv);
+    }
+    case 'integers': {
+      if (Math.random() < 0.45) {
+        const a = -rand(1, 25), b = -rand(1, 25);
+        return make(`${a}`, `${b}`, a, b);
+      }
+      const a = -rand(2, 12), b = rand(2, 12);
+      const lv = a + b;
+      const rv = lv + pick([-4, 0, 4]);
+      return make(`(${a}) + ${b}`, `${rv}`, lv, rv);
+    }
+    case 'money_basic': {
+      const p1 = rand(15, 75), p2 = rand(10, 65), lv = p1 + p2;
+      const rv = lv + pick([-10, -5, 0, 5, 10]);
+      return make(`₹${p1} + ₹${p2}`, `₹${rv}`, lv, rv);
+    }
+    case 'num_names':
+    case 'even_odd': {
+      const d1 = rand(1, 9), d2 = rand(0, 9), d3 = rand(0, 9), d4 = rand(0, 9);
+      const a = grade === '3' ? d1 * 100 + d2 * 10 + d3 : d1 * 1000 + d2 * 100 + d3 * 10 + d4;
+      const b = pick([
+        a,
+        grade === '3' ? d1 * 100 + d3 * 10 + d2 : d1 * 1000 + d3 * 100 + d2 * 10 + d4,
+        a + pick([-10, 10, -100, 100])
+      ]);
+      const cleanB = Math.max(10, b);
+      return make(`${a.toLocaleString()}`, `${cleanB.toLocaleString()}`, a, cleanB);
+    }
+    case 'place_value': {
+      const [d1, d2, d3] = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
+      const num = d1 * 100 + d2 * 10 + d3;
+      const pickTens = Math.random() < 0.5;
+      const lv = pickTens ? d2 * 10 : d1 * 100;
+      const d = pickTens ? d2 : d1;
+      const rv = pick([d * 10, d * 100, lv + pick([-10, 0, 10])]);
+      return make(`PV of ${d} in ${num}`, `${rv}`, lv, rv);
+    }
+    case 'patterns': {
+      const start = rand(2, 20), step = rand(2, 9);
+      const next = start + 3 * step;
+      const rv = next + pick([-step, -1, 0, 1, step]);
+      return make(`${start}, ${start + step}, ${start + 2 * step}, ?`, `${rv}`, next, rv);
+    }
+    case 'pred_succ': {
+      const n = rand(lo + 10, Math.min(999, hi * 10));
+      if (Math.random() < 0.5) {
+        const rv = n + pick([0, 1, 2]);
+        return make(`Successor of ${n}`, `${rv}`, n + 1, rv);
+      } else {
+        const rv = n + pick([-2, -1, 0]);
+        return make(`Predecessor of ${n}`, `${rv}`, n - 1, rv);
+      }
+    }
+    case 'rounding': {
+      const base = pick([10, 100]);
+      const n = rand(base + 12, base * 8 + 87);
+      const lv = Math.round(n / base) * base;
+      const rv = pick([lv, lv + base, Math.max(0, lv - base), n]);
+      return make(`Round ${n} (${base})`, `${rv}`, lv, rv);
+    }
+    case 'roman': {
+      const n = rand(8, grade === '4' ? 80 : 200);
+      const rv = Math.max(1, n + pick([-5, -1, 0, 1, 5]));
+      return make(`${toRoman(n)}`, `${rv}`, n, rv);
+    }
+    case 'squares_cubes':
+    case 'exponents': {
+      const kind = pick(['powPow', 'powNum', 'sqrtNum']);
+      if (kind === 'powPow') {
+        const a = rand(2, 5), b = rand(2, 4);
+        return make(M(powHTML(a, b)), M(powHTML(b, a)), Math.pow(a, b), Math.pow(b, a));
+      } else if (kind === 'sqrtNum') {
+        const r = rand(3, 14), sq = r * r;
+        const rv = r + pick([-1, 0, 1]);
+        return make(M(sqrtHTML(sq)), `${rv}`, r, rv);
+      } else {
+        const a = rand(2, 9), e = rand(2, 3), lv = Math.pow(a, e);
+        const rv = pick([lv, a * e, lv + pick([-2, 2])]);
+        return make(M(powHTML(a, e)), `${rv}`, lv, rv);
+      }
+    }
+    case 'surds': {
+      const k = rand(3, 10);
+      const n = k * k + pick([-3, 0, 3]);
+      return make(M(sqrtHTML(n)), `${k}`, Math.sqrt(n), k);
+    }
+    case 'lcm': {
+      const a = rand(2, 10), b = rand(2, 10), lv = lcm(a, b);
+      const rv = lv + pick([-4, 0, 4]);
+      return make(`LCM(${a}, ${b})`, `${Math.max(1, rv)}`, lv, Math.max(1, rv));
+    }
+    case 'hcf': {
+      const g = rand(2, 8), a = g * rand(2, 5), b = g * rand(2, 6), lv = gcd(a, b);
+      const rv = Math.max(1, lv + pick([-2, 0, 2]));
+      return make(`HCF(${a}, ${b})`, `${rv}`, lv, rv);
+    }
+    case 'prime_comp':
+    case 'divisibility': {
+      const p1 = pick([2, 3, 5]), e1 = rand(1, 3), p2 = pick([3, 5, 7]);
+      const lv = Math.pow(p1, e1) * p2;
+      const rv = lv + pick([-4, 0, 4]);
+      return make(M(`${powHTML(p1, e1)} × ${p2}`), `${rv}`, lv, rv);
+    }
+    case 'frac_visual': {
+      const den = pick([3, 4, 5, 6, 8]);
+      const num = rand(1, den - 1);
+      const [rn, rd] = pick([[1, 4], [1, 3], [1, 2], [2, 3], [3, 4]]);
+      return make(shadedSVG(num, den, true), rawFracHTML(rn, rd), num / den, rn / rd);
+    }
+    case 'frac_ops': {
+      const d1 = rand(2, maxDen), d2 = rand(2, maxDen);
+      const n1 = rand(1, d1 - 1);
+      let n2 = rand(1, d2 - 1);
+      if (Math.random() < 0.25) {
+        // Generate an equivalent fraction for '=' cases
+        const k = rand(2, 3);
+        return make(rawFracHTML(n1, d1), rawFracHTML(n1 * k, d1 * k), n1 / d1, n1 / d1);
+      }
+      return make(rawFracHTML(n1, d1), rawFracHTML(n2, d2), n1 / d1, n2 / d2);
+    }
+    case 'frac_conv': {
+      const d = rand(3, 8), w = rand(1, 4), r = rand(1, d - 1);
+      const imp = w * d + r;
+      const imp2 = imp + pick([-1, 0, 1]);
+      return make(mixedHTML(w, r, d), rawFracHTML(imp2, d), imp / d, imp2 / d);
+    }
+    case 'dec_ops': {
+      const a = rand(1, 9), b = rand(1, 9);
+      const kind = pick(['trapZero', 'eqZero', 'near']);
+      if (kind === 'trapZero') {
+        const lv = a + b / 10, rv = a + b / 100;
+        return Math.random() < 0.5
+          ? make(`${a}.${b}`, `${a}.0${b}`, lv, rv)
+          : make(`${a}.0${b}`, `${a}.${b}`, rv, lv);
+      } else if (kind === 'eqZero') {
+        const v1 = a + b / 10;
+        return make(`${a}.${b}`, `${a}.${b}0`, v1, v1);
+      } else {
+        const l10 = rand(12, 85), r10 = l10 + pick([-5, -1, 0, 1, 5]);
+        return make((l10 / 10).toFixed(1), (r10 / 10).toFixed(1), l10, r10);
+      }
+    }
+    case 'pct_basic': {
+      const pairs = [[10,1,10],[20,1,5],[25,1,4],[50,1,2],[75,3,4]];
+      const [pct, n, d] = pick(pairs);
+      const [rn, rd] = Math.random() < 0.45 ? [n, d] : pick([[1,4],[1,3],[1,2],[2,3],[3,4]]);
+      return make(`${pct}%`, rawFracHTML(rn, rd), pct / 100, rn / rd);
+    }
+    case 'profit_loss':
+    case 'interest': {
+      const base = rand(2, 10) * 100, pct = pick([10, 20, 25]);
+      const lv = (base * pct) / 100;
+      const rv = lv + pick([-20, 0, 20]);
+      return make(`${pct}% of ₹${base}`, `₹${rv}`, lv, rv);
+    }
+    case 'ratio_simp':
+    case 'unitary': {
+      const q = rand(3, 8), u = rand(5, 18), lv = q * u;
+      const rv = lv + pick([-10, 0, 10]);
+      return make(`${q} × ₹${u}`, `₹${rv}`, lv, rv);
+    }
+    case 'alg_expr':
+    case 'alg_eval':
+    case 'alg_identities':
+    case 'alg_eq':
+    case 'alg_factor':
+    case 'alg_simul': {
+      const kind = pick(['subX', 'bracket', 'power']);
+      if (kind === 'subX') {
+        const x = rand(2, 6), m = rand(2, 5), c = rand(1, 8);
+        const lv = m * x + c;
+        const rv = lv + pick([-3, 0, 3]);
+        return make(M(`${m}(${x}) + ${c}`), `${rv}`, lv, rv);
+      } else if (kind === 'bracket') {
+        const a = rand(2, 6), b = rand(2, 5), c = rand(2, 4);
+        const lv = a * (b + c), rv = a * b + c;
+        return Math.random() < 0.5
+          ? make(M(`${a}(${b} + ${c})`), M(`${a}×${b} + ${c}`), lv, rv)
+          : make(M(`${a}(${b} + ${c})`), M(`${a}×${b} + ${a}×${c}`), lv, lv);
+      } else {
+        const base = rand(2, 5), m = rand(2, 3), n = rand(2, 3);
+        const lv = Math.pow(base, m + n), rv = Math.pow(base, m * n);
+        return Math.random() < 0.5
+          ? make(M(`${powHTML(base, m)}(${powHTML(base, n)})`), M(powHTML(base, m * n)), lv, rv)
+          : make(M(`${powHTML(base, m)}(${powHTML(base, n)})`), M(powHTML(base, m + n)), lv, lv);
+      }
+    }
+    case 'unit_conv': {
+      const mode = pick(['km', 'hr', 'kg', 'cm']);
+      if (mode === 'km') {
+        const km = rand(2, 9), lv = km * 1000, rv = lv + pick([-500, 0, 500]);
+        return make(`${km} km`, `${rv} m`, lv, rv);
+      } else if (mode === 'hr') {
+        const h = rand(2, 5), lv = h * 60, rv = lv + pick([-20, 0, 20]);
+        return make(`${h} hrs`, `${rv} mins`, lv, rv);
+      } else if (mode === 'kg') {
+        const kg = rand(2, 8), lv = kg * 1000, rv = lv + pick([-250, 0, 250]);
+        return make(`${kg} kg`, `${rv} g`, lv, rv);
+      } else {
+        const m = rand(2, 9), lv = m * 100, rv = lv + pick([-50, 0, 50]);
+        return make(`${m} m`, `${rv} cm`, lv, rv);
+      }
+    }
+    case 'geo_area': {
+      // Always compare same units: Area vs Area (cm² vs cm²)
+      const l = rand(3, 10), w = rand(2, 8), s = rand(3, 9);
+      return make(`Area ${l}×${w}`, `Area ${s}×${s}`, l * w, s * s);
+    }
+    case 'geo_angles': {
+      const pairs = [
+        ['Right angle', 90],
+        ['Straight angle', 180],
+        ['90° − 35°', 55],
+        ['180° − 110°', 70]
+      ];
+      const [lbl, lv] = pick(pairs);
+      const rv = lv + pick([-15, 0, 15]);
+      return make(lbl, `${rv}°`, lv, rv);
+    }
+    case 'pythagoras': {
+      const a = rand(3, 8), b = rand(3, 8), c = Math.round(Math.sqrt(a * a + b * b)) + pick([-1, 0, 1]);
+      return make(M(`${powHTML(a, 2)} + ${powHTML(b, 2)}`), M(powHTML(c, 2)), a * a + b * b, c * c);
+    }
+    case 'coord_geo': {
+      const x1 = rand(1, 8), x2 = x1 + rand(1, 5) * 2;
+      const lv = (x1 + x2) / 2, rv = lv + pick([-1, 0, 1]);
+      return make(M(stackFrac(`${x1} + ${x2}`, 2)), `${rv}`, lv, rv);
+    }
+    case 'trig_basic': {
+      const vals = [
+        ['sin 0°', 0], ['sin 30°', 0.5], ['cos 60°', 0.5],
+        ['sin 45°', 0.7071], ['cos 30°', 0.8660], ['tan 45°', 1], ['sin 90°', 1]
+      ];
+      const [lStr, lv] = pick(vals);
+      const [rStr, rv] = pick(vals.filter(x => x[0] !== lStr));
+      return make(`<b>${lStr}</b>`, `<b>${rStr}</b>`, lv, rv);
+    }
+    case 'stats_mmm': {
+      const m = rand(4, 14), nums = [m - 2, m, m + 2];
+      const rv = m + pick([-2, 0, 2]);
+      return make(`Mean(${nums.join(', ')})`, `${rv}`, m, rv);
+    }
+    case 'probability':
+    default: {
+      const r = rand(1, 5), b = rand(1, 5), lv = r / (r + b);
+      const [rn, rd] = pick([[1, 2], [1, 3], [2, 3]]);
+      return make(`P(Red: ${r}R,${b}B)`, rawFracHTML(rn, rd), lv, rn / rd);
+    }
+  }
+}
+
+/* ============================================================================
+   FORMAT WRAPPER (Transforms Atom into Solve / MCQ / T-F / Compare / Match / Error)
+============================================================================ */
+function makeTrueStatement(atom) {
+  if (atom.trueClaimHTML) return atom.trueClaimHTML;
+  let p = String(atom.promptHTML)
+    .replace(/^(Evaluate|Simplify|Simplify as a single power|Write in exponent form|Expand completely|Expand|Multiply &amp; simplify|Multiply & simplify|Factorize|Find)\s*:?\s*/i, '')
+    .trim();
+  if (p.includes('blank-line')) {
+    return p.replace(/<span class="blank-line"><\/span>/g, atom.answer.html);
+  }
+  p = p.replace(/=\s*$/, '').replace(/:\s*$/, '').trim();
+  return `${p} = ${atom.answer.html}`;
+}
+
+function makeBalancedDeck(n) {
+  if (n <= 0) return [];
+  if (n === 1) return [Math.random() < 0.5];
+  const half = Math.floor(n / 2);
+  const extraTrue = (n % 2 === 1) ? (Math.random() < 0.5 ? 1 : 0) : 0;
+  const deck = [];
+  for (let i = 0; i < half + extraTrue; i++) deck.push(true);
+  for (let i = 0; i < n - (half + extraTrue); i++) deck.push(false);
+  return shuffle(deck);
+}
+
+function wrapAtomToFormat(fmt, getAtomFn, forceTruth = null) {
+  if (fmt === 'match') {
+    const pairs = [];
+    const usedL = new Set(), usedR = new Set();
+    let guard = 0;
+    while (pairs.length < 4 && guard < 45) {
+      guard++;
+      const atom = getAtomFn();
+      const normVal = s => String(s)
+        .replace(/<\/?b>/g, '')
+        .replace(/<span class="top">(.*?)<\/span><span class="bottom">(.*?)<\/span>/g, '($1/$2)')
+        .replace(/<sup>(.*?)<\/sup>/g, '^($1)')
+        .replace(/<svg[\s\S]*?<\/svg>/g, m => m)
+        .trim();
+      const normL = normVal(atom.matchLeftHTML);
+      const normR = normVal(atom.matchRightHTML);
+      if (!usedL.has(normL) && !usedR.has(normR)) {
+        usedL.add(normL);
+        usedR.add(normR);
+        pairs.push({ left: atom.matchLeftHTML, right: atom.matchRightHTML });
+      }
+    }
+    const rightShuffled = shuffle(pairs.map((p, idx) => ({ html: p.right, origIdx: idx })));
+    const letters = ['a', 'b', 'c', 'd'];
+    const keyMap = pairs.map((_, pIdx) => {
+      const pos = rightShuffled.findIndex(r => r.origIdx === pIdx);
+      return `${pIdx + 1}→<b>${letters[pos]}</b>`;
+    }).join(', ');
+    return { fmt: 'match', pairs, rightShuffled, letters, answerKeyHTML: keyMap };
+  }
+
+  const atom = getAtomFn();
+
+  if (fmt === 'mcq') {
+    const cleanOpt = h => String(h).replace(/<\/?b>/g, '');
+    const ansClean = cleanOpt(atom.answer.html);
+    const uniqueList = [{ key: atom.answer.key, html: ansClean, isCorrect: true }];
+    const seenKeys = new Set([atom.answer.key]);
+    const seenHTML = new Set([ansClean]);
+
+    for (const d of (atom.distractors || [])) {
+      if (!d) continue;
+      const dClean = cleanOpt(d.html);
+      if (!seenKeys.has(d.key) && !seenHTML.has(dClean)) {
+        seenKeys.add(d.key);
+        seenHTML.add(dClean);
+        uniqueList.push({ key: d.key, html: dClean, isCorrect: false });
+      }
+      if (uniqueList.length === 4) break;
+    }
+
+    const fallbacks = ['None of these', '0', '1', 'Cannot be determined'];
+    let fIdx = 0;
+    while (uniqueList.length < 4 && fIdx < fallbacks.length) {
+      const fb = fallbacks[fIdx++];
+      if (!seenHTML.has(fb)) {
+        seenHTML.add(fb);
+        uniqueList.push({ key: `fb_${fIdx}`, html: fb, isCorrect: false });
+      }
+    }
+
+    const shuffledOpts = shuffle(uniqueList.slice(0, 4));
+    const labels = ['A', 'B', 'C', 'D'];
+    const correctIdx = shuffledOpts.findIndex(o => o.isCorrect);
+    return {
+      fmt: 'mcq',
+      promptHTML: atom.promptHTML.replace(/=\s*$/, ''),
+      options: shuffledOpts.map((o, i) => ({ label: labels[i], html: o.html })),
+      answerKeyHTML: `<b>(${labels[correctIdx]})</b> ${atom.answer.html}`
+    };
+  }
+
+  if (fmt === 'tf') {
+    const isTrue = forceTruth !== null ? Boolean(forceTruth) : (Math.random() < 0.5);
+    if (isTrue) {
+      return { fmt: 'tf', statementHTML: makeTrueStatement(atom), answerKeyHTML: `<b>True</b>` };
+    } else {
+      return { fmt: 'tf', statementHTML: atom.falseClaimHTML, answerKeyHTML: `<b>${atom.falseReason}</b>` };
+    }
+  }
+
+  if (fmt === 'compare') {
+    let sign = atom.cmpSign;
+    let rightH = atom.cmpRightHTML;
+    if (atom.cmpCalc) {
+      const [lv, rv] = atom.cmpCalc;
+      rightH = `${rv}`;
+      sign = lv > rv ? '>' : lv < rv ? '<' : '=';
+    }
+    if (!sign) {
+      const m1 = Number(String(atom.answer.key));
+      const m2 = Number(String(rightH).replace(/[^0-9.-]/g, ''));
+      sign = (!isNaN(m1) && !isNaN(m2)) ? (m1 > m2 ? '>' : m1 < m2 ? '<' : '=') : '=';
+    }
+    return {
+      fmt: 'compare',
+      leftHTML: atom.cmpLeftHTML,
+      rightHTML: rightH,
+      answerKeyHTML: `<b>${sign}</b> (${atom.cmpLeftHTML} ${sign} ${rightH})`
+    };
+  }
+
+  if (fmt === 'error') {
+    const wantCorrect = forceTruth !== null ? Boolean(forceTruth) : atom.isStepCorrect;
+    if (wantCorrect) {
+      const stepH = atom.isStepCorrect ? atom.errorStepHTML : makeTrueStatement(atom);
+      return { fmt: 'error', stepHTML: stepH, answerKeyHTML: `<b>Correct</b>` };
+    } else {
+      if (!atom.isStepCorrect) {
+        return { fmt: 'error', stepHTML: atom.errorStepHTML, answerKeyHTML: `<b>Incorrect</b> — ${atom.errorFix}` };
+      } else {
+        const cleanFix = String(atom.falseReason).replace(/^False\s*\(/i, '').replace(/\)$/, '');
+        return { fmt: 'error', stepHTML: atom.falseClaimHTML, answerKeyHTML: `<b>Incorrect</b> — ${cleanFix}` };
+      }
+    }
+  }
+
+  return { fmt: 'solve', promptHTML: atom.promptHTML, answerKeyHTML: atom.answer.html };
+}
+
+/* ============================================================================
+   APP STATE, UI CONTROLS & SHEET RENDERING
+============================================================================ */
+let state = { grade: '6', cat: 'mixed', questions: [] };
+
+const gradeBar = document.getElementById('gradeBar');
+const catBar = document.getElementById('catBar');
+const formatList = document.getElementById('formatList');
+const topicList = document.getElementById('topicList');
+const sheet = document.getElementById('sheet');
+
+function initUI() {
+  formatList.innerHTML = FORMATS.map(f => `
+    <label class="check-item format-chip">
+      <input type="checkbox" class="fmt-cb" value="${f.id}" ${GRADE_PRESETS[state.grade].fmts.includes(f.id) ? 'checked' : ''}>
+      ${f.name}
+    </label>
+  `).join('');
+
+  catBar.innerHTML = CATEGORIES.map(c => `
+    <button type="button" class="pill cat-pill ${c.id === state.cat ? 'active' : ''}" data-cat="${c.id}">${c.label}</button>
+  `).join('');
+
+  catBar.querySelectorAll('.cat-pill').forEach(btn => {
+    btn.onclick = () => {
+      catBar.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.cat = btn.dataset.cat;
+      renderTopics();
+    };
+  });
+
+  gradeBar.querySelectorAll('.grade-pill').forEach(btn => {
+    btn.onclick = () => {
+      gradeBar.querySelectorAll('.grade-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.grade = btn.dataset.grade;
+      applyGradePreset(state.grade);
+    };
+  });
+
+  renderTopics();
+  generateWorksheet();
+}
+
+function applyGradePreset(g) {
+  const p = GRADE_PRESETS[g];
+  document.getElementById('numMin').value = p.min;
+  document.getElementById('numMax').value = p.max;
+  document.querySelectorAll('.fmt-cb').forEach(cb => { cb.checked = p.fmts.includes(cb.value); });
+  renderTopics();
+  generateWorksheet();
+}
+
+function renderTopics() {
+  const isTables = state.cat === 'tables';
+  document.getElementById('topicBox').classList.toggle('hidden', isTables);
+  document.getElementById('tablesPanel').classList.toggle('hidden', !isTables);
+
+  if (!isTables) {
+    const filtered = state.cat === 'mixed' ? TOPICS : TOPICS.filter(t => t.cat === state.cat);
+    document.getElementById('topicBoxTitle').textContent =
+      state.cat === 'mixed'
+        ? `All Curriculum Topics (Auto-checked for Grade ${state.grade.toUpperCase()})`
+        : `Topics in ${CATEGORIES.find(c => c.id === state.cat).label}`;
+
+    topicList.innerHTML = filtered.map(t => {
+      const matchGrade = state.grade === 'all' || t.grades.includes(Number(state.grade));
+      const checked = state.cat !== 'mixed' ? true : matchGrade;
+      return `
+        <label class="check-item">
+          <input type="checkbox" class="topic-cb" value="${t.id}" ${checked ? 'checked' : ''} onchange="syncSubPanels()">
+          <span>${t.name} <small style="color:#64748b">(G${t.grades[0]}${t.grades.length > 1 ? '–' + t.grades[t.grades.length - 1] : ''})</small></span>
+        </label>
+      `;
+    }).join('');
+  }
+  syncSubPanels();
+}
+
+function syncSubPanels() {
+  const isTables = state.cat === 'tables';
+  const checkedTopics = new Set([...document.querySelectorAll('.topic-cb:checked')].map(el => el.value));
+  const showBasic = !isTables && (state.cat === 'basic' || checkedTopics.has('addition') || checkedTopics.has('subtraction') || checkedTopics.has('multiplication') || checkedTopics.has('division'));
+  const showFrac  = !isTables && (state.cat === 'fractions' || checkedTopics.has('frac_ops'));
+  const showAlg   = !isTables && (state.cat === 'algebra' || checkedTopics.has('alg_expr'));
+
+  document.getElementById('basicOpsPanel').classList.toggle('hidden', !showBasic);
+  document.getElementById('fractionPanel').classList.toggle('hidden', !showFrac);
+  document.getElementById('algebraPanel').classList.toggle('hidden', !showAlg);
+}
+
+function toggleGroup(selector, checked) {
+  document.querySelectorAll(selector).forEach(cb => cb.checked = checked);
+}
+
+function generateWorksheet() {
+  const selectedFmts = [...document.querySelectorAll('.fmt-cb:checked')].map(el => el.value);
+  if (!selectedFmts.length) { alert('Please select at least one Question Format.'); return; }
+
+  const count = Math.min(200, Math.max(1, Number(document.getElementById('qCount').value) || 24));
+  const min = Math.max(0, Number(document.getElementById('numMin').value) || 0);
+  const max = Math.max(min + 2, Number(document.getElementById('numMax').value) || 50);
+  const groupByFormat = document.getElementById('groupByFormat').checked;
+
+  let qs = [];
+
+  // Pre-build strictly balanced 50/50 shuffled truth decks for True/False & Spot the Mistake
+  const fmtPlan = Array.from({ length: count }, (_, i) => selectedFmts[i % selectedFmts.length]);
+  const tfDeck  = makeBalancedDeck(fmtPlan.filter(f => f === 'tf').length);
+  const errDeck = makeBalancedDeck(fmtPlan.filter(f => f === 'error').length);
+  let tfPtr = 0, errPtr = 0;
+  const nextForceTruth = fmt => fmt === 'tf' ? tfDeck[tfPtr++] : fmt === 'error' ? errDeck[errPtr++] : null;
+
+  if (state.cat === 'tables') {
+    let tf = Math.max(1, Number(document.getElementById('tableFrom').value) || 2);
+    let tt = Math.max(1, Number(document.getElementById('tableTo').value) || 12);
+    let mf = Math.max(0, Number(document.getElementById('multFrom').value) || 1);
+    let mt = Math.max(1, Number(document.getElementById('multTo').value) || 10);
+    if (tt < tf) [tf, tt] = [tt, tf];
+    if (mt < mf) [mf, mt] = [mt, mf];
+
+    const doShuffle = document.getElementById('tableShuffle').checked;
+    const fullRange = document.getElementById('tableFullRange').checked;
+    const allowMissing = document.getElementById('tableMissingFactor').checked;
+
+    let pool = [];
+    for (let a = tf; a <= tt; a++) {
+      for (let b = mf; b <= mt; b++) pool.push([a, b]);
+    }
+    if (doShuffle) pool = shuffle(pool);
+
+    if (fullRange && selectedFmts.length === 1 && selectedFmts[0] === 'solve') {
+      qs = pool.slice(0, 300).map(([a, b]) => wrapAtomToFormat('solve', () => buildTableAtom(a, b, allowMissing)));
+    } else {
+      let ptr = 0;
+      const nextTablePair = () => {
+        const pair = pool[ptr % pool.length];
+        ptr++;
+        return pair;
+      };
+      const nextTableAtom = () => {
+        const [a, b] = nextTablePair();
+        return buildTableAtom(a, b, allowMissing);
+      };
+      for (let i = 0; i < count; i++) {
+        const fmt = fmtPlan[i];
+        const ft = nextForceTruth(fmt);
+        if (fmt === 'compare') {
+          qs.push(buildCompareQuestion('tables', min, max, state.grade, nextTablePair()));
+        } else {
+          qs.push(wrapAtomToFormat(fmt, nextTableAtom, ft));
+        }
+      }
+    }
+  } else {
+    const selectedTopics = [...document.querySelectorAll('.topic-cb:checked')].map(el => el.value);
+    if (!selectedTopics.length) { alert('Please select at least one Math Topic.'); return; }
+
+    const seenSig = new Set();
+    for (let i = 0; i < count; i++) {
+      const fmt = fmtPlan[i];
+      const ft = nextForceTruth(fmt);
+      let qObj = null;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const tId = pick(selectedTopics);
+        const cand = fmt === 'compare'
+          ? buildCompareQuestion(tId, min, max, state.grade)
+          : wrapAtomToFormat(fmt, () => buildAtom(tId, min, max, state.grade), ft);
+        const sig = `${fmt}|${cand.promptHTML || cand.statementHTML || cand.stepHTML || (cand.leftHTML + '|' + cand.rightHTML) || ''}`;
+        qObj = cand;
+        if (!seenSig.has(sig) || fmt === 'match') {
+          seenSig.add(sig);
+          break;
+        }
+      }
+      qs.push(qObj);
+    }
+  }
+
+  if (groupByFormat && selectedFmts.length > 1) {
+    const order = FORMATS.map(f => f.id);
+    qs.sort((a, b) => order.indexOf(a.fmt) - order.indexOf(b.fmt));
+  } else if (!(state.cat === 'tables' && !document.getElementById('tableShuffle').checked)) {
+    qs = shuffle(qs);
+  }
+
+  state.questions = qs;
+  renderSheet();
+}
+
+function renderQuestionCard(q, num, layoutMode) {
+  const isCompact = (q.fmt === 'solve' || q.fmt === 'compare') && layoutMode === '3';
+
+  if (q.fmt === 'match') {
+    return `
+      <div class="match-card">
+        <div class="q-line"><span class="q-num">${num}.</span><span class="q-body"><b>Match Column A with Column B:</b></span></div>
+        <table class="match-table">
+          <thead>
+            <tr>
+              <th style="width:44%">Column A</th>
+              <th style="width:14%; text-align:center">Match</th>
+              <th style="width:42%">Column B</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${q.pairs.map((p, idx) => `
+              <tr>
+                <td><b>${idx + 1}.</b> ${p.left}</td>
+                <td class="match-ans-slot">${idx + 1} → ____</td>
+                <td><b>(${q.letters[idx]})</b> ${q.rightShuffled[idx].html}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  if (q.fmt === 'mcq') {
+    return `
+      <div class="q-item">
+        <div class="q-line"><span class="q-num">${num}.</span><span class="q-body">${q.promptHTML}</span></div>
+        <div class="mcq-opts">
+          ${q.options.map(o => `<div class="mcq-opt"><span class="opt-circle">${o.label}</span><span>${o.html}</span></div>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  if (q.fmt === 'tf') {
+    return `
+      <div class="q-item">
+        <div class="q-line"><span class="q-num">${num}.</span><span class="q-body">${q.statementHTML}</span></div>
+        <div class="tf-row">
+          <span><span class="cb-sq"></span>True</span>
+          <span><span class="cb-sq"></span>False</span>
+        </div>
+      </div>
+    `;
+  }
+
+  if (q.fmt === 'compare') {
+    return `
+      <div class="q-item ${isCompact ? 'compact-item' : ''}">
+        <div class="q-line">
+          <span class="q-num">${num}.</span>
+          <span class="q-body">
+            <span class="cmp-row">
+              <span class="cmp-side">${q.leftHTML}</span>
+              <span class="cmp-box"></span>
+              <span class="cmp-side">${q.rightHTML}</span>
+            </span>
+          </span>
+        </div>
+      </div>
+    `;
+  }
+
+  if (q.fmt === 'error') {
+    return `
+      <div class="q-item">
+        <div class="q-line"><span class="q-num">${num}.</span><span class="q-body">Check: ${q.stepHTML}</span></div>
+        <div class="tf-row">
+          <span><span class="cb-sq"></span>Correct</span>
+          <span><span class="cb-sq"></span>Incorrect (Fix: ____________)</span>
+        </div>
+      </div>
+    `;
+  }
+
+  const needsBlank = !q.promptHTML.includes('blank-line');
+  return `
+    <div class="q-item ${isCompact ? 'compact-item' : ''}">
+      <div class="q-line">
+        <span class="q-num">${num}.</span>
+        <span class="q-body">${q.promptHTML}${needsBlank ? ' <span class="blank-line"></span>' : ''}</span>
+      </div>
+    </div>
+  `;
+}
+
+function getGridClass(fmt, layoutPref) {
+  if (layoutPref !== 'auto') return `cols-${layoutPref}`;
+  if (fmt === 'match') return 'cols-1';
+  if (fmt === 'mcq' || fmt === 'tf' || fmt === 'error' || fmt === 'compare') return 'cols-2';
+  return 'cols-3';
+}
+
+function renderSheet() {
+  const layoutPref = document.getElementById('layoutCols').value;
+  const groupByFormat = document.getElementById('groupByFormat').checked;
+  const showScreenKey = document.getElementById('showScreenKey').checked;
+  const pageBreakKey = document.getElementById('printKeyOnNewPage').checked;
+  const fontClass = document.getElementById('fontSize').value;
+
+  sheet.className = `worksheet ${fontClass}`;
+
+  // Clean minimal header: Name and Date ONLY
+  let bodyHTML = `
+    <div class="student-top">
+      <div class="line-slot name-slot"><b>Name:</b><span class="fill-rule"></span></div>
+      <div class="line-slot date-slot"><b>Date:</b><span class="fill-rule"></span></div>
+    </div>
+  `;
+
+  const activeFormats = [...new Set(state.questions.map(q => q.fmt))];
+  // Canonical rendered order so Question #N ALWAYS matches Answer Key #N
+  const orderedQuestions = [];
+
+  if (groupByFormat && activeFormats.length > 1) {
+    const secLetters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    let secIdx = 0;
+    FORMATS.forEach(f => {
+      const group = state.questions.filter(q => q.fmt === f.id);
+      if (!group.length) return;
+      const colCls = getGridClass(f.id, layoutPref);
+      const startNum = orderedQuestions.length + 1;
+      group.forEach(q => orderedQuestions.push(q));
+      bodyHTML += `
+        <div class="sec-heading">
+          <span>Section ${secLetters[secIdx++]}: ${f.section}</span>
+          <span>(${group.length})</span>
+        </div>
+        <div class="q-grid ${colCls}">
+          ${group.map((q, i) => renderQuestionCard(q, startNum + i, layoutPref === 'auto' && colCls === 'cols-3' ? '3' : layoutPref)).join('')}
+        </div>
+      `;
+    });
+  } else {
+    state.questions.forEach(q => orderedQuestions.push(q));
+    const soleFmt = activeFormats.length === 1 ? activeFormats[0] : 'mcq';
+    const colCls = getGridClass(soleFmt, layoutPref);
+    bodyHTML += `
+      <div class="q-grid ${colCls}">
+        ${orderedQuestions.map((q, idx) => renderQuestionCard(q, idx + 1, layoutPref === 'auto' && colCls === 'cols-3' ? '3' : layoutPref)).join('')}
+      </div>
+    `;
+  }
+
+  if (showScreenKey || !document.getElementById('printStudentOnly').checked) {
+    bodyHTML += `
+      <div class="answer-key ${pageBreakKey ? 'page-break' : ''} ${showScreenKey ? '' : 'hide-screen-only'}">
+        <h3>Answer Key</h3>
+        <div class="ans-grid">
+          ${orderedQuestions.map((q, idx) => `<div class="ans-entry"><b>${idx + 1}.</b> ${q.answerKeyHTML}</div>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  sheet.innerHTML = bodyHTML;
+}
+
+document.getElementById('btnGenerate').onclick = generateWorksheet;
+document.getElementById('btnShuffle').onclick = () => { state.questions = shuffle(state.questions); renderSheet(); };
+document.getElementById('btnPrint').onclick = () => { if (!state.questions.length) generateWorksheet(); window.print(); };
+['layoutCols', 'fontSize', 'printKeyOnNewPage', 'groupByFormat'].forEach(id => {
+  document.getElementById(id).addEventListener('change', renderSheet);
+});
+
+initUI();
+</script>
+</body>
+</html>
